@@ -1,5 +1,3 @@
-## <a name="usage-scenarios"></a>Usage Scenarios
-
 The following example scenarios illustrate how you can use nFlow with your applications.
 
 ### <a name="usage-scenarios-embedded-engine-only"></a>Scenario 1: Embedded Engine Only
