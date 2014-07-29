@@ -6,8 +6,8 @@ Here's what you can find on our wiki:
 
 * Getting Started
   * 1 Minute Guide
-  * Components
-  * Usage Scenarios
+  * [Components](https://github.com/NitorCreations/nflow/wiki/Components)
+  * [Usage Scenarios](https://github.com/NitorCreations/nflow/wiki/Usage-scenarios)
     * Scenario 1: Embedded Engine Only
     * Scenario 2: Inside Your Application Server
     * Scenario 3: Full nFlow Stack
@@ -29,7 +29,7 @@ Here's what you can find on our wiki:
     * nflow-jetty
   * Database
     * Create nFlow Database
-    * Initialize and Use nFlow Database(database-initialize-and-use-nflow-database)
+    * Initialize and Use nFlow Database
   * Security
   * Logging
 * Other Stuff
