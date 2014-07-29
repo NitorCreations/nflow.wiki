@@ -1,5 +1,3 @@
-Here's what you can find on our wiki:
-
 # Getting Started
 
 User guide for getting started with nFlow can be found [here](https://github.com/NitorCreations/nflow/wiki/Getting-Started).
