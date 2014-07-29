@@ -1,5 +1,3 @@
-# <a name="getting-started"></a>Getting Started
-
 ## Table of Contents
 
 * [1 Minute Guide](#one-minute-guide)
