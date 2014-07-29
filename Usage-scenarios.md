@@ -6,7 +6,7 @@ The following example scenarios illustrate how you can use nFlow with your appli
 
 Use embedded nflow-engine to run your own workflows inside your own application. 
 
-![Scenario 1 picture](https://github.com/NitorCreations/nflow/blob/master/nflow-documentation/userguide/userguide-example-workflow.png)
+![Scenario 1 picture](https://github.com/NitorCreations/nflow/blob/master/nflow-documentation/userguide/userguide-scenario-1.png)
 
 ### <a name="usage-scenarios-inside-your-application-server"></a>Scenario 2: Inside Your Application Server
 
