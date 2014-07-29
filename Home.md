@@ -1,22 +1,22 @@
-# Getting Started
+## Getting Started
 
 User guide for getting started with nFlow can be found [here](https://github.com/NitorCreations/nflow/wiki/Getting-Started).
 
-# Configuration
+## Configuration
 
 Details on how to configure your nFlow can be found [here](https://github.com/NitorCreations/nflow/wiki/Configuration).
 
-# <a name="javadoc"></a>JavaDocs
+## <a name="javadoc"></a>JavaDocs
 
 JavaDocs are available at http://nitorcreations.github.io/nflow/apidocs/ .
 
-# <a name="versioning"></a>Versioning
+## <a name="versioning"></a>Versioning
 
 nFlow uses [Semantic Versioning Specification (SemVer)](http://semver.org/). Currently nFlow is in initial development phase, and API may change and features may be added or removed. Once API becames stable, we will release version 1.0.0.
 
 <a href="https://github.com/NitorCreations/nflow/blob/master/CHANGELOG.md">CHANGELOG.md</a> contains the version history.
 
-# <a name="rest-api"></a>REST API
+## <a name="rest-api"></a>REST API
 
 nFlow REST API supports currently following operations:
 
@@ -33,6 +33,6 @@ nFlow REST API supports currently following operations:
 
 nFlow REST API is described in more detail via [Swagger](https://helloreverb.com/developers/swagger) documentation system. Swagger documentation is included automatically in nflow-jetty.
 
-# <a name="licence"><a/>Licence
+## <a name="licence"><a/>Licence
 
 nFlow is licenced under [European Union Public Licence v1.1](https://joinup.ec.europa.eu/system/files/EN/EUPL%20v.1.1%20-%20Licence.pdf).
