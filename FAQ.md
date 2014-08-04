@@ -1,1 +1,14 @@
 # nFlow Frequently Asked Questions
+
+## Why Spring throws exception "No bean named 'nflowDatabaseInitializer' is defined" when starting?
+
+```
+org.springframework.beans.factory.UnsatisfiedDependencyException: 
+Error creating bean with name 'workflowInstanceDao' defined in URL 
+[jar:file:/some/path/nflow-engine-0.2.1-SNAPSHOT.jar!/com/nitorcreations/nflow/engine/internal/dao/WorkflowInstanceDao.class]: 
+Unsatisfied dependency expressed through constructor argument with index 1 of type [com.nitorcreations.nflow.engine.internal.dao.ExecutorDao]: : 
+No bean named 'nflowDatabaseInitializer' is defined; nested exception is org.springframework.beans.factory.NoSuchBeanDefinitionException: 
+No bean named 'nflowDatabaseInitializer' is defined
+```
+
+This may be caused by missing Spring profile that selects database engine. You should use one of these spring profiles `nflow.db.mysql`, `nflow.db.postgresql` or `nflow.db.h2`. E.g use this system property: ` -Dspring.profiles.active=nflow.db.mysql`.
