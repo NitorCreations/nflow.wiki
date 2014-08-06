@@ -22,8 +22,8 @@ Properties whose name ends to _.ms_ define milliseconds.
 
 | Property name | Default value | Description |
 | ------------- | ------------- | ----------- |
-| nflow.mysql   | not set       | Enables MySQL database support |
-| nflow.postgresql | not set    | Enables PostgreSQL database support |
+| nflow.db.mysql   | not set       | Enables MySQL database support |
+| nflow.db.postgresql | not set    | Enables PostgreSQL database support |
 
 
 ### <a name="nflow-properties-nflow-engine"></a>nflow-engine
