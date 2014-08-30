@@ -1,25 +1,16 @@
 ## Workflow
-
 Workflow is ...
 
-
 ## Workflow definition
-
-Workflow definition is ...
-
+A workflow definition is Java class that contains the implementation of a business process (e.g. credit application process). 
 
 ## Workflow instance
-
-Workflow instance is ...
-
+A workflow instance is a runtime instance of the business process (e.g. credit application from a certain customer).
 
 ## State method
-
 State method or state handler method is ...
 
-
 ## Executor
-
 Executor is ...
 
 
