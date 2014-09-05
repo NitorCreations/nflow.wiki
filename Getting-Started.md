@@ -137,16 +137,20 @@ public NextAction error(StateExecution execution, @StateVar(value=VAR_KEY) Workf
 
 The mechanisms described in this section should be sufficient to implement the interaction between your workflows and nFlow. 
 
+### <a name="nextaction-class"></a>NextAction -class
+
+`NextAction` controls the execution of the workflow instance. Each state handler method must return a valid `NextAction` value. Returning null will put the workflow instance in error state. To create a valid `NextAction` return value, use one of the following static methods:
+* `retryAfter(DateTime activation, String reason)`: Execute the current state handler method after given activation time.
+* `moveToStateAfter(WorkflowState nextState, DateTime activation, String reason)`: Execute the `nextState` handler method after given activation time.
+* `moveToState(WorkflowState nextState, String reason)`: Execute the `nextState` handler method immediately.
+* `stopInState(WorkflowState finalState, String reason)`: Move to `finalState` but do not execute the `finalState` handler method.
+
 ### <a name="stateexecution-interface"></a>StateExecution -interface
 
 `StateExecution` is the access point for all the workflow instance-specific information in state handler methods.
 * **businessKey:** optional business identifier (e.g. application id) for the workflow instance (read-only)
 * **requestData:** initial workflow instance business parameters (read-only)
 * **variables:** business process variables
-* **nextActivation:** next activation time for the workflow instance 
-* **nextState:** next workflow state for the workflow instance
-* **failure:** flag that indicates failure and causes automatic retry after error timeout (false by default)
-* **saveTrace:** flag that controls saving of action history (true by default)
 
 ### <a name="state-variables"></a>State Variables
 
