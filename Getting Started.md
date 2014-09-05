@@ -139,7 +139,7 @@ The mechanisms described in this section should be sufficient to implement the i
 
 ### <a name="nextaction-class"></a>NextAction -class
 
-`NextAction` controls the execution of the workflow instance. Each state handler method must return a valid `NextAction` value. Returning null will put the workflow instance in error state. To create a valid `NextAction` return value, use one of the following static methods:
+Each state handler method must return a valid `NextAction` value that controls the execution of the workflow instance. Returning null will put the workflow instance in error state. To create a valid `NextAction` return value, use one of the following static methods:
 * `retryAfter(DateTime activation, String reason)`: Execute the current state handler method after given activation time.
 * `moveToStateAfter(WorkflowState nextState, DateTime activation, String reason)`: Execute the `nextState` handler method after given activation time.
 * `moveToState(WorkflowState nextState, String reason)`: Execute the `nextState` handler method immediately.
