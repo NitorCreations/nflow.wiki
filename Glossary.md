@@ -16,13 +16,12 @@ State method or state handler method is a method with a specific signature in a 
 ## Executor
 Executor is ...
 
+## ExternalId
+ExternalId is ...
 
 # Dispatcher
-
 Dispatcher is ...
 
-
 ## Executor group
-
 Executor group is ...
 
