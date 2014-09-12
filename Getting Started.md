@@ -17,6 +17,7 @@
   * [StateExecution -interface](#stateexecution-interface)
   * [State Variables](#state-variables)
   * [WorkflowSettings -interface](#workflow-settings)
+* [Database schema](#database-schema)
 
 ## <a name="one-minute-guide"></a>1 Minute Guide
 
