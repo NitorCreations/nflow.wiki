@@ -191,8 +191,16 @@ See `nflow-tests`-module for an example.
 
 ## <a name="database-nflow_workflow"></a>nflow_workflow
 
+Table `nflow_workflow` contains one row for each workflow instance.
+
 ## <a name="database-nflow_workflow_action"></a>nflow_workflow_action
+
+Table `nflow_workflow` contains one row for each state transition that has happened.
 
 ## <a name="database-nflow_workflow_state"></a>nflow_workflow_state
 
+Table `nflow_workflow_state` contains state information
+
 ## <a name="database-nflow_executor"></a>nflow_executor
+
+Table `nflow_executor` is used to keep track which nflow executors are currently operational. If a nflow executor instance is detected to be non operational, any workflows under processing by that executor may be claimed by other, functional executors.
