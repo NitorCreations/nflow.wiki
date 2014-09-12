@@ -193,18 +193,19 @@ See `nflow-tests`-module for an example.
 
 Table `nflow_workflow` contains one row for each workflow instance.
 
-|Field | Description |
-|id| Primary key |
-|type| Type of workflow |
-|business_key| |
-|external_id|Unique id for workflow instance |
-|state|Current state|
-|state_text|Reason why current state was set|
-|next_activation|Time when next processing is scheduled. If null, no processing is scheduled |
-|executor_id|Executor that is processing the workflow |
-|retries|Number of retries in current state |
-|created|Time when this row was created |
-|modified|Time when this row was last modified|
+| Field | Description |
+|------|-------------|
+| id| Primary key |
+| type| Type of workflow |
+| business_key| |
+| external_id | Unique id for workflow instance |
+| state | Current state|
+| state_text | Reason why current state was set|
+| next_activation | Time when next processing is scheduled. If null, no processing is scheduled |
+| executor_id | Executor that is processing the workflow |
+| retries | Number of retries in current state |
+| created | Time when this row was created |
+| modified | Time when this row was last modified|
 |executor_group|Executor group|
 
 ## <a name="database-nflow_workflow_action"></a>nflow_workflow_action
