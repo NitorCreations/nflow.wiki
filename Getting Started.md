@@ -18,6 +18,11 @@
   * [State Variables](#state-variables)
   * [WorkflowSettings -interface](#workflow-settings)
 * [Database schema](#database-schema)
+  * [nflow_workflow](#database-nflow_workflow)
+  * [nflow_workflow_action](#database-nflow_workflow_action)
+  * [nflow_workflow_state](#database-nflow_workflow_state)
+  * [nflow_executor](#database-nflow_executor)
+
 
 ## <a name="one-minute-guide"></a>1 Minute Guide
 
@@ -182,4 +187,12 @@ Define a start class for nFlow like in [1 Minute Guide](#one-minute-guide). Then
 
 See `nflow-tests`-module for an example.
 
-### <a name="database-schema"></a>Database schema
+## <a name="database-schema"></a>Database schema
+
+## <a name="database-nflow_workflow"></a>nflow_workflow
+
+## <a name="database-nflow_workflow_action"></a>nflow_workflow_action
+
+## <a name="database-nflow_workflow_state"></a>nflow_workflow_state
+
+## <a name="database-nflow_executor"></a>nflow_executor
