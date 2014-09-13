@@ -7,7 +7,7 @@
 
 ## <a name="versioning"></a>Versioning
 
-nFlow uses [Semantic Versioning Specification (SemVer)](http://semver.org/). Currently nFlow is in initial development phase, and API may change and features may be added or removed. Once API becames stable, we will release version 1.0.0.
+nFlow uses [Semantic Versioning Specification (SemVer)](http://semver.org/). First nFlow production deployments have been done and the current major version being implemented is 1.
 
 <a href="https://github.com/NitorCreations/nflow/blob/master/CHANGELOG.md">CHANGELOG.md</a> contains the version history.
 
