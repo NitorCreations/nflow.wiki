@@ -63,10 +63,10 @@ No properties defined.
 | port | 7500 | The port nFlow server listens to. If 0, uses a random port. |
 | profiles | _empty_ | Comma separated list of profiles to enable. See [nflow-engine](#nflow-profiles-nflow-engine) and [nflow-jetty](#nflow-profiles-nflow-jetty) spring profiles |
 | swagger.basepath | - | The base path for the API that Swagger connects to. This should be the publicly available path to the API. If the parameter is not defined or it is empty, swagger.basepath.* properties or their default values are used to construct the base path. |
-| swagger.basepath.protocol | http | The protocol (http or https) of the API base path (<protocol>://<host>:<port><context>). This property is ignored if swagger.basepath is defined. |
-| swagger.basepath.server | the value of the `host` property | The host of the API base path (<protocol>://<host>:<port><context>). This property is ignored if swagger.basepath is defined. |
-| swagger.basepath.port | the value of the `port` property | The port of the API base path (<protocol>://<host>:<port><context>). This property is ignored if swagger.basepath is defined. |
-| swagger.basepath.context | _empty_ | The context of the API base path (<protocol>://<host>:<port><context>). This property is ignored if swagger.basepath is defined. |
+| swagger.basepath.protocol | http | The protocol (http or https) of the API base path (`<protocol>://<host>:<port><context>`). This property is ignored if swagger.basepath is defined. |
+| swagger.basepath.server | the value of the `host` property | The host of the API base path (`<protocol>://<host>:<port><context>`). This property is ignored if swagger.basepath is defined. |
+| swagger.basepath.port | the value of the `port` property | The port of the API base path (`<protocol>://<host>:<port><context>`). This property is ignored if swagger.basepath is defined. |
+| swagger.basepath.context | _empty_ | The context of the API base path (`<protocol>://<host>:<port><context>`). This property is ignored if swagger.basepath is defined. |
 
 ## <a name="database"></a>Database
 
