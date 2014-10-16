@@ -216,6 +216,7 @@ Table `nflow_workflow` contains one row for each state transition that has happe
 |-------|-------------|
 | id | Primary key |
 | workflow_id | Reference to workflow instance |
+| executor_id | Executor that processed the workflow state |
 | state | Name of the state |
 | state_text | Description of action taken in this state |
 | retry_no | Retry count |
