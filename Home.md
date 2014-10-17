@@ -30,7 +30,7 @@ nFlow REST API is described in more detail via [Swagger](https://helloreverb.com
 
 ## <a name="mailing-list"></a>Mailing list
 
-Public mailing list for nFlow users is nflow-users@googlegroups.com .Archives are available at https://groups.google.com/forum/#!forum/nflow-users
+Public mailing list for nFlow users is [nflow-users@googlegroups.com](mailto:nflow-users@googlegroups.com). Archives are available at [https://groups.google.com/forum/#!forum/nflow-users](https://groups.google.com/forum/#!forum/nflow-users).
 
 ## <a name="licence"></a>Licence
 
