@@ -9,3 +9,5 @@
 [JavaDocs](http://nitorcreations.github.io/nflow/apidocs/)
 
 [Glossary](https://github.com/NitorCreations/nflow/wiki/Glossary)
+
+[Contributing](https://github.com/NitorCreations/nflow/wiki/Contributing)
