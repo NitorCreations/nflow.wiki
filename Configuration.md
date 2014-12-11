@@ -6,7 +6,7 @@
   * [nflow-jetty](#nflow-properties-nflow-jetty)
 * [Database](#database)
   * [Create nFlow Database](#database-create-nflow-database)
-  * [Initialize and Use nFlow Database](database-initialize-and-use-nflow-database)
+  * [Initialize and Use nFlow Database](#database-initialize-and-use-nflow-database)
 * [Security](#security)
 * [Logging](#logging)
 
