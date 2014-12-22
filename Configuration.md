@@ -44,6 +44,8 @@ Properties whose name ends to _.ms_ define milliseconds.
 | nflow.db.create_on_startup | true | Automatically create missing database structures (note: cannot manage nflow version updates) |
 | nflow.non_spring_workflows_filename | _empty_ | Filename in classpath that contains fully qualified class name of non-Spring bean WorkflowDefinitions |
 | nflow.executor.thread.count | _2 x number of CPU cores_ | Maximum amount of concurrent nFlow execution threads |
+| nflow.workflow.instance.query.max.results | 10000 | Maximum number of workflow instances to be returned by the workflow instance query. The maxResults parameter value provided by user will be limited to this value. |
+| nflow.workflow.instance.query.max.results.default | 100 | The maximum number of workflow instances to be returned when the user does not provide the maxResults parameter for the workflow instance query. |
 
 ### nflow-rest-api
 
