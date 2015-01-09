@@ -20,11 +20,10 @@ Properties whose name ends to _.ms_ define milliseconds.
 
 ### <a name="nflow-profiles-nflow-engine"></a>nflow-engine spring profiles
 
-| Property name | Default value | Description |
-| ------------- | ------------- | ----------- |
-| nflow.db.mysql   | not set       | Enables MySQL database support |
-| nflow.db.postgresql | not set    | Enables PostgreSQL database support |
-
+| Profile       | Description |
+| ------------- | ----------- |
+| nflow.db.mysql | Enables MySQL database support |
+| nflow.db.postgresql | Enables PostgreSQL database support |
 
 ### <a name="nflow-properties-nflow-engine"></a>nflow-engine
 
@@ -59,13 +58,15 @@ Properties whose name ends to _.ms_ define milliseconds.
 
 ### nflow-rest-api
 
-No properties defined.
+| Property name | Default value | Description |
+| ------------- | ------------- | ----------- |
+| nflow.rest.allow.origin | * | The value for the Access-Control-Allow-Origin header in the HTTP response. |
 
 ### <a name="nflow-profiles-nflow-jetty"></a>nflow-jetty spring profiles
 
-| Property name | Default value | Description |
-| ------------- | ------------- | ----------- |
-| jmx           | not set       | Enables JMX statistics. |
+| Profile       | Description |
+| ------------- | ----------- |
+| jmx | Enables JMX statistics. |
 
 ### nflow-jetty properties
 
@@ -73,7 +74,9 @@ No properties defined.
 | ------------- | ------------- | ----------- |
 | host | localhost | The network interface nFlow server is bind to as an IP address or a host name. If 0.0.0.0, bind to all interfaces. |
 | port | 7500 | The port nFlow server listens to. If 0, uses a random port. |
-| profiles | _empty_ | Comma separated list of profiles to enable. See [nflow-engine](#nflow-profiles-nflow-engine) and [nflow-jetty](#nflow-profiles-nflow-jetty) spring profiles |
+| spring.profiles.active | not set | Comma separated list of profiles to enable. See [nflow-engine](#nflow-profiles-nflow-engine) and [nflow-jetty](#nflow-profiles-nflow-jetty) spring profiles |
+| terminate.timeout | 30 | Time to wait (in seconds) for previous process using the same port to terminate gracefully before killing it. |
+| extra.resource.directories | not set | Additional directories that Jetty will use as source for static resources. |
 
 ## <a name="database"></a>Database
 
