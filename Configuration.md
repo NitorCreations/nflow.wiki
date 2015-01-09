@@ -46,6 +46,16 @@ Properties whose name ends to _.ms_ define milliseconds.
 | nflow.executor.thread.count | _2 x number of CPU cores_ | Maximum amount of concurrent nFlow execution threads |
 | nflow.workflow.instance.query.max.results | 10000 | Maximum number of workflow instances to be returned by the workflow instance query. The maxResults parameter value provided by user will be limited to this value. |
 | nflow.workflow.instance.query.max.results.default | 100 | The maximum number of workflow instances to be returned when the user does not provide the maxResults parameter for the workflow instance query. |
+| nflow.dispatcher.await.termination.seconds | 60 | Time to wait for dispatcher to terminate gracefully on shutdown before interrupting it. |
+| nflow.dispatcher.executor.queue.wait_until_threshold | 0 | The dispatcher will wait as long as the queue size is above this limit before dispatching more workflows to be processed. |
+| nflow.dispatcher.executor.thread.keepalive.seconds | 0 | The time before idle executor threads are terminated from the pool. 0 means that the threads are never terminated. |
+| nflow.autostart | true | Controls whether the workflow dispatcher is automatically started when the Spring application starts up. |
+| nflow.executor.timeout.seconds | 900 | The time after which the executor is considered as terminated unless it updates it's active timestamp in the database. If the timeout happens, other executors in the same executor group can start recovering the workflow instances of the terminated executor. |
+| nflow.executor.keepalive.seconds | 60 | Interval of executor activity updates to the database. This defines the minimum value, the actual interval may be longer depending on how long it takes to dispatch the workflows for processing from the database. |
+| nflow.db.h2.tcp.port | 8043 | Server port for the H2 database. |
+| nflow.db.h2.console.port | 8044 | Port for the H2 database console. |
+| nflow.transition.delay.error.min.ms | 60000 | The minimum delay on execution retry after an error. |
+| nflow.transition.delay.error.max.ms | 86400000 | The maximum delay on execution retry after an error. |
 
 ### nflow-rest-api
 
