@@ -11,6 +11,10 @@ nFlow uses [Semantic Versioning Specification (SemVer)](http://semver.org/). Fir
 
 <a href="https://github.com/NitorCreations/nflow/blob/master/CHANGELOG.md">CHANGELOG.md</a> contains the version history.
 
+## <a name="recommendations"></a>Recommendations
+
+* Do not make backward incompatible changes to existing workflow definitions. Instead, create a new workflow definition if the structure of the workflow would change.
+
 ## <a name="rest-api"></a>REST API
 
 nFlow REST API supports currently following operations:
