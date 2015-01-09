@@ -33,7 +33,6 @@ Properties whose name ends to _.ms_ define milliseconds.
 | nflow.dispatcher.sleep.ms | 1000 | Polling frequency for new workflow activations, when no new activations are found |
 | nflow.transition.delay.immediate.ms | 0 | Delay for immediate next activation of workflow instance |
 | nflow.transition.delay.waitshort.ms | 30000 | Delay for next activation of workflow instance after e.g. starting async operation |
-| nflow.transition.delay.waiterror.ms | 7200000 | Delay for next activation of workflow instance after an error/exception |
 | nflow.max.state.retries | 3 | Maximum amount of automatic retries for normal state, after which the failure or error transition is taken |
 | nflow.db.driver | Autoselect between h2, mysql or postgresql DataSource | Fully qualified class name of datasource |
 | nflow.db.url | Autoselect between jdbc: <br>h2:mem:test <br>mysql://localhost/nflow <br>postgresql://localhost/nflow | nFlow database JDBC URL |
