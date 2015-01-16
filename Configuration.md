@@ -16,7 +16,7 @@ Default values for nFlow properties can be overridden by adding *<env>*.properti
 
 Common property values for all environments can also be set to a file *common.properties* on classpath.
 
-Properties whose name ends to _.ms_ define milliseconds.
+Properties whose name ends to _.ms_ define milliseconds. The default value is in parenthesis after the property name.
 
 ### <a name="nflow-profiles-nflow-engine"></a>nflow-engine spring profiles
 
@@ -27,39 +27,39 @@ Properties whose name ends to _.ms_ define milliseconds.
 
 ### <a name="nflow-properties-nflow-engine"></a>nflow-engine
 
-| Property name | Default value | Description |
-| ------------- | ------------- | ----------- |
-| nflow.executor.group | nflow | nFlow Instances that process same workflows have same executor group name. |
-| nflow.dispatcher.sleep.ms | 1000 | Polling frequency for new workflow activations, when no new activations are found |
-| nflow.transition.delay.immediate.ms | 0 | Delay for immediate next activation of workflow instance |
-| nflow.transition.delay.waitshort.ms | 30000 | Delay for next activation of workflow instance after e.g. starting async operation |
-| nflow.max.state.retries | 3 | Maximum amount of automatic retries for normal state, after which the failure or error transition is taken |
-| nflow.db.driver | Autoselect between h2, mysql or postgresql DataSource | Fully qualified class name of datasource |
-| nflow.db.url | Autoselect between jdbc: <br>h2:mem:test <br>mysql://localhost/nflow <br>postgresql://localhost/nflow | nFlow database JDBC URL |
-| nflow.db.user | sa | nFlow database user |
-| nflow.db.password | _empty_ | nFlow database user password |
-| nflow.db.max_pool_size | 4 | Maximum size of database connection pool |
-| nflow.db.create_on_startup | true | Automatically create missing database structures (note: cannot manage nflow version updates) |
-| nflow.non_spring_workflows_filename | _empty_ | Filename in classpath that contains fully qualified class name of non-Spring bean WorkflowDefinitions |
-| nflow.executor.thread.count | _2 x number of CPU cores_ | Maximum amount of concurrent nFlow execution threads |
-| nflow.workflow.instance.query.max.results | 10000 | Maximum number of workflow instances to be returned by the workflow instance query. The maxResults parameter value provided by user will be limited to this value. |
-| nflow.workflow.instance.query.max.results.default | 100 | The maximum number of workflow instances to be returned when the user does not provide the maxResults parameter for the workflow instance query. |
-| nflow.dispatcher.await.termination.seconds | 60 | Time to wait for dispatcher to terminate gracefully on shutdown before interrupting it. |
-| nflow.dispatcher.executor.queue.wait_until_threshold | 0 | The dispatcher will wait as long as the queue size is above this limit before dispatching more workflows to be processed. |
-| nflow.dispatcher.executor.thread.keepalive.seconds | 0 | The time before idle executor threads are terminated from the pool. 0 means that the threads are never terminated. |
-| nflow.autostart | true | Controls whether the workflow dispatcher is automatically started when the Spring application starts up. |
-| nflow.executor.timeout.seconds | 900 | The time after which the executor is considered as terminated unless it updates it's active timestamp in the database. If the timeout happens, other executors in the same executor group can start recovering the workflow instances of the terminated executor. |
-| nflow.executor.keepalive.seconds | 60 | Interval of executor activity updates to the database. This defines the minimum value, the actual interval may be longer depending on how long it takes to dispatch the workflows for processing from the database. |
-| nflow.db.h2.tcp.port | 8043 | Server port for the H2 database. |
-| nflow.db.h2.console.port | 8044 | Port for the H2 database console. |
-| nflow.transition.delay.error.min.ms | 60000 | The minimum delay on execution retry after an error. |
-| nflow.transition.delay.error.max.ms | 86400000 | The maximum delay on execution retry after an error. |
+| Property name | Description |
+| ------------- | ----------- |
+| nflow.executor.group<br>(nflow) | nFlow Instances that process same workflows have same executor group name. |
+| nflow.dispatcher.sleep.ms<br>(1000) | Polling frequency for new workflow activations, when no new activations are found |
+| nflow.transition.delay.immediate.ms<br>(0) | Delay for immediate next activation of workflow instance |
+| nflow.transition.delay.waitshort.ms<br>(30000) | Delay for next activation of workflow instance after e.g. starting async operation |
+| nflow.max.state.retries<br>(3) | Maximum amount of automatic retries for normal state, after which the failure or error transition is taken |
+| nflow.db.driver<br>(_autoselect between h2, mysql or postgresql DataSource_) | Fully qualified class name of datasource |
+| nflow.db.url<br>(_autoselect between jdbc: <br>h2:mem:test <br>mysql://localhost/nflow <br>postgresql://localhost/nflow_) | nFlow database JDBC URL |
+| nflow.db.user<br>(sa) | nFlow database user |
+| nflow.db.password<br>(_empty_) | nFlow database user password |
+| nflow.db.max_pool_size<br>(4) | Maximum size of database connection pool |
+| nflow.db.create_on_startup<br>(true) | Automatically create missing database structures (note: cannot manage nflow version updates) |
+| nflow.non_spring_workflows_filename<br>(_empty_) | Filename in classpath that contains fully qualified class name of non-Spring bean WorkflowDefinitions |
+| nflow.executor.thread.count<br>(_2 x number of CPU cores_) | Maximum amount of concurrent nFlow execution threads |
+| nflow.workflow.instance.query.max.results<br>(10000) | Maximum number of workflow instances to be returned by the workflow instance query. The maxResults parameter value provided by user will be limited to this value. |
+| nflow.workflow.instance.query.max.results.default<br>(100) | The maximum number of workflow instances to be returned when the user does not provide the maxResults parameter for the workflow instance query. |
+| nflow.dispatcher.await.termination.seconds<br>(60) | Time to wait for dispatcher to terminate gracefully on shutdown before interrupting it. |
+| nflow.dispatcher.executor.queue.wait_until_threshold<br>(0) | The dispatcher will wait as long as the queue size is above this limit before dispatching more workflows to be processed. |
+| nflow.dispatcher.executor.thread.keepalive.seconds<br>(0) | The time before idle executor threads are terminated from the pool. 0 means that the threads are never terminated. |
+| nflow.autostart<br>(true) | Controls whether the workflow dispatcher is automatically started when the Spring application starts up. |
+| nflow.executor.timeout.seconds<br>(900) | The time after which the executor is considered as terminated unless it updates it's active timestamp in the database. If the timeout happens, other executors in the same executor group can start recovering the workflow instances of the terminated executor. |
+| nflow.executor.keepalive.seconds<br>(60) | Interval of executor activity updates to the database. This defines the minimum value, the actual interval may be longer depending on how long it takes to dispatch the workflows for processing from the database. |
+| nflow.db.h2.tcp.port<br>(8043) | Server port for the H2 database. |
+| nflow.db.h2.console.port<br>(8044) | Port for the H2 database console. |
+| nflow.transition.delay.error.min.ms<br>(60000) | The minimum delay on execution retry after an error. |
+| nflow.transition.delay.error.max.ms<br>(86400000) | The maximum delay on execution retry after an error. |
 
 ### nflow-rest-api
 
-| Property name | Default value | Description |
-| ------------- | ------------- | ----------- |
-| nflow.rest.allow.origin | * | The value for the Access-Control-Allow-Origin header in the HTTP response. |
+| Property name | Description |
+| ------------- | ----------- |
+| nflow.rest.allow.origin<br>(*) | The value for the Access-Control-Allow-Origin header in the HTTP response. |
 
 ### <a name="nflow-profiles-nflow-jetty"></a>nflow-jetty spring profiles
 
@@ -69,13 +69,13 @@ Properties whose name ends to _.ms_ define milliseconds.
 
 ### nflow-jetty properties
 
-| Property name | Default value | Description |
-| ------------- | ------------- | ----------- |
-| host | localhost | The network interface nFlow server is bind to as an IP address or a host name. If 0.0.0.0, bind to all interfaces. |
-| port | 7500 | The port nFlow server listens to. If 0, uses a random port. |
-| spring.profiles.active | not set | Comma separated list of profiles to enable. See [nflow-engine](#nflow-profiles-nflow-engine) and [nflow-jetty](#nflow-profiles-nflow-jetty) spring profiles |
-| terminate.timeout | 30 | Time to wait (in seconds) for previous process using the same port to terminate gracefully before killing it. |
-| extra.resource.directories | not set | Additional directories that Jetty will use as source for static resources. |
+| Property name | Description |
+| ------------- | ----------- |
+| host<br>(localhost) | The network interface nFlow server is bind to as an IP address or a host name. If 0.0.0.0, bind to all interfaces. |
+| port<br>(7500) | The port nFlow server listens to. If 0, uses a random port. |
+| spring.profiles.active<br>(_not set_) | Comma separated list of profiles to enable. See [nflow-engine](#nflow-profiles-nflow-engine) and [nflow-jetty](#nflow-profiles-nflow-jetty) spring profiles |
+| terminate.timeout<br>(30) | Time to wait (in seconds) for previous process using the same port to terminate gracefully before killing it. |
+| extra.resource.directories<br>(_not set_) | Additional directories that Jetty will use as source for static resources. |
 
 ## <a name="database"></a>Database
 
