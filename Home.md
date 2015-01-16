@@ -1,9 +1,9 @@
 ## Getting Started
 
-* User guide for getting started with nFlow can be found [here](https://github.com/NitorCreations/nflow/wiki/Getting-Started).
-* Frequently Asked Questions can be found in [FAQ](https://github.com/NitorCreations/nflow/wiki/FAQ).
-* Details on how to configure your nFlow can be found [here](https://github.com/NitorCreations/nflow/wiki/Configuration).
-* JavaDocs are available [here](http://nitorcreations.github.io/nflow/apidocs/v1.2.0/).
+* [Getting started guide](https://github.com/NitorCreations/nflow/wiki/Getting-Started).
+* [Frequently Asked Questions (FAQ)](https://github.com/NitorCreations/nflow/wiki/FAQ).
+* [nFlow configuration properties](https://github.com/NitorCreations/nflow/wiki/Configuration).
+* [JavaDocs for the latest version](http://nitorcreations.github.io/nflow/apidocs/v1.2.0/).
 
 ## More Advanced Stuff
 
