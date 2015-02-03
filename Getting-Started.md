@@ -106,9 +106,9 @@ public CreditApplicationWorkflow() {
 
 ### <a name="state-handler-methods"></a>State Handler Methods
 
-For each state there must exist a state handler method with the same name. The state handler method must be a `public` method that returns [`NextAction`](https://github.com/NitorCreations/nflow/blob/master/nflow-engine/src/main/java/com/nitorcreations/nflow/engine/workflow/definition/NextAction.java) and takes [`StateExecution`](https://github.com/NitorCreations/nflow/blob/master/nflow-engine/src/main/java/com/nitorcreations/nflow/engine/workflow/StateExecution.java) as an argument. `NextAction` class contains static methods for creating return values that control nFlow execution, like `NextAction.moveToState(...)`, `NextAction.retryAfter(...)` etc. `StateExecution` contains the main interface through which workflow implementation can interact with nFlow (see next section). `StateExecution` can be followed by optional state variable definitions ([see state variables](#state-variables)).
+For each start and normal state there must exist a state handler method with the same name. For manual and end states the state handler method is optional. The state handler method must be a `public` method that returns [`NextAction`](https://github.com/NitorCreations/nflow/blob/master/nflow-engine/src/main/java/com/nitorcreations/nflow/engine/workflow/definition/NextAction.java) (start and normal states) or void (manual and end states) and takes [`StateExecution`](https://github.com/NitorCreations/nflow/blob/master/nflow-engine/src/main/java/com/nitorcreations/nflow/engine/workflow/StateExecution.java) as an argument. `NextAction` class contains static methods for creating return values that control nFlow execution, like `NextAction.moveToState(...)`, `NextAction.retryAfter(...)` etc. `StateExecution` contains the main interface through which workflow implementation can interact with nFlow (see next section). `StateExecution` can be followed by optional state variable definitions ([see state variables](#state-variables)).
 
-Each state handler method must define and schedule the next state execution by returning a valid `NextAction`value. For instance, `CreditApplicationWorkflow.createCreditApplication()` defines that acceptCreditApplication-state is executed immediately next. Manual and final states (e.g. acceptCreditApplication and error) must unschedule themself. If a manual or final state does not have a state handler method, they are automatically unscheduled. Unscheduling can also be done by returning `NextAction.stopInState(...)`.
+Each start and normal state handler method must define and schedule the next state execution by returning a valid `NextAction` value. For instance, `CreditApplicationWorkflow.createCreditApplication()` defines that the next state, acceptCreditApplication, is executed immediately. Manual and final state handler methods (e.g. acceptCreditApplication and error) are optional. These methods do not need to return any value because nFlow will stop processing the workflow after the state method is executed.
 
 ```java
 public NextAction createCreditApplication(StateExecution execution, 
@@ -118,19 +118,15 @@ public NextAction createCreditApplication(StateExecution execution,
   return NextAction.moveToState(acceptCreditApplication, "Credit application created");
 }
 
-public NextAction acceptCreditApplication(StateExecution execution, 
+public void acceptCreditApplication(StateExecution execution, 
         @StateVar(value=VAR_KEY) WorkflowInfo info) {
   ...
-  return NextAction.stopInState(acceptCreditApplication, "Expecting manual credit decision");
 }
 
 public NextAction grantLoan(StateExecution execution, @StateVar(value=VAR_KEY) WorkflowInfo info)
 public NextAction finishCreditApplication(StateExecution execution, @StateVar(value=VAR_KEY) WorkflowInfo info)
-public NextAction done(StateExecution execution, @StateVar(value=VAR_KEY) WorkflowInfo info)
-public NextAction error(StateExecution execution, @StateVar(value=VAR_KEY) WorkflowInfo info) {
-  ...
-  return NextAction.stopInState(error, "Stopped in error state");
-}
+public void done(StateExecution execution, @StateVar(value=VAR_KEY) WorkflowInfo info)
+public void error(StateExecution execution, @StateVar(value=VAR_KEY) WorkflowInfo info)
 ```
 
 ## <a name="interacting-with-nflow"></a>Interacting with nFlow
@@ -139,7 +135,7 @@ The mechanisms described in this section should be sufficient to implement the i
 
 ### <a name="nextaction-class"></a>NextAction -class
 
-Each state handler method must return a valid `NextAction` value that controls the execution of the workflow instance. Returning null will put the workflow instance in error state. To create a valid `NextAction` return value, use one of the following static methods:
+Each start and normal state handler method must return a valid `NextAction` value that controls the execution of the workflow instance. Returning null will put the workflow instance in error state. To create a valid `NextAction` return value, use one of the following static methods:
 * `retryAfter(DateTime activation, String reason)`: Execute the current state handler method after given activation time.
 * `moveToStateAfter(WorkflowState nextState, DateTime activation, String reason)`: Execute the `nextState` handler method after given activation time.
 * `moveToState(WorkflowState nextState, String reason)`: Execute the `nextState` handler method immediately.
