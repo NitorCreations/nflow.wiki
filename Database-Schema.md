@@ -5,6 +5,7 @@ Table `nflow_workflow` contains one row for each workflow instance.
 | Field | Description |
 |-------|-------------|
 | id | Primary key |
+| status | The status of the workflow instance, see values below |
 | type| Type of workflow |
 | business_key| Business key |
 | external_id | Unique id for workflow instance |
@@ -17,20 +18,38 @@ Table `nflow_workflow` contains one row for each workflow instance.
 | modified | Time when this row was last modified |
 | executor_group | Executor group |
 
+| Status | Description |
+|-------|-------------|
+| created | Instance has been created but never processed yet |
+| inProgress | Instance has been processed at least once and it is scheduled for processing |
+| executing | Instance is currently being processed by nFlow |
+| paused | Instance processing has been paused, and it will not be processed by nFlow until resumed |
+| stopped | Instance processing has been stopped, and it will not be processed by nFlow anymore |
+| manual | Instance is in manual state and it will not be processed by nFlow unless it is manually updated |
+| finished | Instance is in end state, processing has been completed by nFlow |
+
 ## <a name="database-nflow_workflow_action"></a>nflow_workflow_action
 
-Table `nflow_workflow` contains one row for each state transition that has happened.
+Table `nflow_workflow_action` contains one row for each state transition that has happened.
 
 | Field | Description |
 |-------|-------------|
 | id | Primary key |
 | workflow_id | Reference to workflow instance |
 | executor_id | Executor that processed the workflow state |
+| type | The type of the action, see values below |
 | state | Name of the state |
 | state_text | Description of action taken in this state |
 | retry_no | Retry count |
 | execution_start | Time when state processing started |
 | execution_end | Time when state processing finished |
+
+| Type | Description |
+|-------|-------------|
+| stateExecution | Normal state execution by nFlow |
+| stateExecutionFailed | State execution by nFlow that resulted in a failure |
+| externalChange | Workflow instance was updated externally, for example via REST API |
+| recovery | Workflow instance was recovered by nFlow after a failure in the node that was processing it |
 
 ## <a name="database-nflow_workflow_state"></a>nflow_workflow_state
 
@@ -56,3 +75,17 @@ Table `nflow_executor` is used to keep track which nflow executors are currently
 | started | Time when executor was starter. |
 | active | Time when executor last marked itself active. |
 | expires | Time when executor can be considered to be non-operational. |
+
+## <a name="database-nflow_workflow_definition"></a>nflow_workflow_definition
+
+Table `nflow_workflow_definition` contains the workflow definitions.
+
+| Field | Description |
+|-------|-------------|
+| type | The type of the definition |
+| definition_sha1 | The checksum of the definition |
+| definition | The serialized representation of the definition |
+| created | The time when this row was created |
+| modified | The time when this row was updated |
+| modified_by | The ID of the executor that modified this row |
+| executor_group | The executor group this definition belongs to |
