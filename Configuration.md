@@ -31,9 +31,6 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | ------------- | ----------- |
 | nflow.executor.group<br>(nflow) | nFlow Instances that process same workflows have same executor group name. |
 | nflow.dispatcher.sleep.ms<br>(1000) | Polling frequency for new workflow activations, when no new activations are found |
-| nflow.transition.delay.immediate.ms<br>(0) | Delay for immediate next activation of workflow instance |
-| nflow.transition.delay.waitshort.ms<br>(30000) | Delay for next activation of workflow instance after e.g. starting async operation |
-| nflow.max.state.retries<br>(3) | Maximum amount of automatic retries for normal state, after which the failure or error transition is taken |
 | nflow.db.driver<br>(_autoselect between h2, mysql or postgresql DataSource_) | Fully qualified class name of datasource |
 | nflow.db.url<br>(_autoselect between jdbc: <br>h2:mem:test <br>mysql://localhost/nflow <br>postgresql://localhost/nflow_) | nFlow database JDBC URL |
 | nflow.db.user<br>(sa) | nFlow database user |
@@ -52,8 +49,6 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | nflow.executor.keepalive.seconds<br>(60) | Interval of executor activity updates to the database. This defines the minimum value, the actual interval may be longer depending on how long it takes to dispatch the workflows for processing from the database. |
 | nflow.db.h2.tcp.port<br>(8043) | Server port for the H2 database. |
 | nflow.db.h2.console.port<br>(8044) | Port for the H2 database console. |
-| nflow.transition.delay.error.min.ms<br>(60000) | The minimum delay on execution retry after an error. |
-| nflow.transition.delay.error.max.ms<br>(86400000) | The maximum delay on execution retry after an error. |
 
 ### nflow-rest-api
 
