@@ -91,3 +91,12 @@ Table `nflow_workflow_definition` contains the workflow definitions.
 | modified | The time when this row was updated |
 | modified_by | The ID of the executor that modified this row |
 | executor_group | The executor group this definition belongs to |
+
+## <a name="database-nflow_archive_workflow"></a>nflow_archive_workflow
+See `nflow_workflow`.
+
+## <a name="database-nflow_archive_workflow_action"></a>nflow_archive_workflow_action
+See `nflow_workflow_action`.
+
+## <a name="database-nflow_archive_workflow_state"></a>nflow_archive_workflow_state
+See `nflow_workflow_state`.
