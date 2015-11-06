@@ -93,10 +93,10 @@ Table `nflow_workflow_definition` contains the workflow definitions.
 | executor_group | The executor group this definition belongs to |
 
 ## <a name="database-nflow_archive_workflow"></a>nflow_archive_workflow
-See `nflow_workflow`.
+Archived workflow instances. See `nflow_workflow` for column details.
 
 ## <a name="database-nflow_archive_workflow_action"></a>nflow_archive_workflow_action
-See `nflow_workflow_action`.
+Archived workflow actions. See `nflow_workflow_action` for column details.
 
 ## <a name="database-nflow_archive_workflow_state"></a>nflow_archive_workflow_state
-See `nflow_workflow_state`.
+Archived workflow state information. See `nflow_workflow_state` for column details.
