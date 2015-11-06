@@ -17,14 +17,16 @@ Table `nflow_workflow` contains one row for each workflow instance.
 | created | Time when this row was created |
 | modified | Time when this row was last modified |
 | executor_group | Executor group |
+| root_workflow_id | The root workflow id of workflow hierarchy this child workflow is part of. Null for root workflows. |
+| parent_workflow_id | The id of the parent workflow of this child workflow. Null for root workflows. |
+| parent_action_id | The id of the action that created this child workflow. Null for root workflows. |
+| external_next_activation | Next activation time set by some external process (e.g. not the nFlow engine) |
 
 | Status | Description |
 |-------|-------------|
 | created | Instance has been created but never processed yet |
 | inProgress | Instance has been processed at least once and it is scheduled for processing |
 | executing | Instance is currently being processed by nFlow |
-| paused | Instance processing has been paused, and it will not be processed by nFlow until resumed |
-| stopped | Instance processing has been stopped, and it will not be processed by nFlow anymore |
 | manual | Instance is in manual state and it will not be processed by nFlow unless it is manually updated |
 | finished | Instance is in end state, processing has been completed by nFlow |
 
