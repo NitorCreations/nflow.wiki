@@ -44,3 +44,21 @@ Executor group defines a group of executors that process the workflow instances 
 
 ### Business key
 Business key is defined by the creator of the workflow instance. It is not necessarily unique for each workflow instance. It may be used to link multiple workflow instances that are related to the same business process. The business key is not used by nFlow engine.
+
+### Workflow hierarchy
+Workflow instances that belong together but are executed independently by nFlow. Workflow hierarchy consists of one root workflow instance and any number of child workflow instances.
+
+### Root workflow
+Root workflow is a workflow instance that can have any number of child workflows but has no parent workflow. The root workflow is not a parent workflow unless it has child workflows.
+
+### Parent workflow
+Parent workflow is a workflow instance that has one to many child workflows. Parent workflow may also be a child workflow of another workflow instance, except when it is the root workflow of the workflow hierarchy. 
+
+### Child workflow
+Child workflow is a workflow that has a parent workflow. Child workflow may also be a parent workflow, when it has child workflows of it's own. Child workflow has a link to its parent workflow and to the root workflow of the workflow hierarchy.
+
+### Archiving
+Workflow instance archiving is a maintenance process that moves finished workflow hierarchies that have been inactive for some time period to archive tables in the database.
+
+### Workflow executor listener
+Workflow executor listener is a component that can be used to implement business logic common to all workflow types outside workflow state methods, for example for locking or logging purposes. All registered executor listeners are called by nFlow before (`WorkflowExecutorListener.beforeProcessing()`) and after (`WorkflowExecutorListener.afterProcessing()` or `WorkflowExecutorListener.afterFailure()`) state processing. The `process()` methods of the registered executor listeners form a chain that calls the next listener by default, but the implementation may break the chain and skip the state method processing by not calling the `ListenerChain.next()` method. The last listener in the chain is always nFlow's `ProcessingExecutorListener' that executes the workflow state method.
