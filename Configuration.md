@@ -24,6 +24,7 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | ------------- | ----------- |
 | nflow.db.mysql | Enables MySQL database support |
 | nflow.db.postgresql | Enables PostgreSQL database support |
+| nflow.db.oracle | Enables Oracle database support (experimental) |
 
 ### <a name="nflow-properties-nflow-engine"></a>nflow-engine
 
@@ -84,6 +85,7 @@ nFlow supports the following databases:
 * PostgreSQL (version 9.3.4 tested)
 * MySQL/MariaDB (MariaDB version 10.0 tested)
 * H2 (version 1.4.178 tested)
+* Oracle (version 11g experimental)
 
 ### <a name="database-create-nflow-database"></a>Create nFlow Database
 
