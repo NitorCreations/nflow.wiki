@@ -19,8 +19,8 @@ State is a step in a workflow, in which certain task is being executed. State ha
 ### Business key
 Business key is defined by the creator of the workflow instance. It is not necessarily unique for each workflow instance. It may be used to link multiple workflow instances that are related to the same domain concept (e.g. account number). The business key is not used by nFlow engine.
 
-### ExternalId
-ExternalId is a unique identifier of the workflow instance, defined by the creator of the workflow instance. ExternalIds must be unique within the same executor group. nFlow uses ExternalId for implementing idempotent retry pattern: the first received workflow instance with an ExternalId is valid, the following workflow instances are considered duplicates.
+### External ID
+External ID is a unique identifier of the workflow instance, defined by the creator of the workflow instance. External IDs must be unique within the same executor group. nFlow uses External ID for implementing idempotent retry pattern: the first received workflow instance with an External ID is valid, the following workflow instances with the same external ID are considered duplicates.
 
 ### State method
 State method or state handler method is a method with a specific signature in a workflow definition Java class. The method contains the functionality that is executed when nFlow executes a state. The state and the corresponding method have same name: e.g state `createApplication` is handled by method `public NextAction createApplication(StateExecution e)`.
@@ -38,12 +38,12 @@ Every change to the workflow instance is recorded as a workflow instance action.
 * **stateExecution:** Recorded after normal, successful state execution.
 * **stateExecutionFailed:** Recorded after normal state execution that resulted in failure.
 * **externalChange:** Recorded when the workflow instance was updated by user, for example via REST API.
-* **recovery:** Recorded when another nFlow node continued executing the workflow instance that was locked by another nFlow node. This should happen only if the original nFlow node was shutdown in uncontrolled way.
+* **recovery:** Recorded when another nFlow node continued executing the workflow instance that was locked by another nFlow node. This should happen only if the original nFlow node was shut down in uncontrolled way.
 
 ## Deployment terms
 
 ### Executor group
-Executor group contains nFlow nodes that manage the same workflow instances and have the same workflow definitions. They share the same database and monitor each other through database stored heartbeats. For example, you can have executor group for workflows of a single application or business domain.
+Executor group contains nFlow nodes that manage the same workflow instances and have the same workflow definitions. They share the same database and monitor each other through database stored heart beats. For example, you can have an executor group for workflows of a single application or business domain.
 
 ### nFlow node
 nFlow node is a Java process that contains at least nFlow engine module and an executor group. An active nFlow node contains workflow definitions and executors. A passive nFlow instance has no executors, but it can be used for monitoring and managing workflow instances.
