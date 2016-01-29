@@ -78,7 +78,7 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | spring.profiles.active<br>(_not set_) | Comma separated list of profiles to enable. See [nflow-engine](#nflow-profiles-nflow-engine) and [nflow-jetty](#nflow-profiles-nflow-jetty) spring profiles |
 | terminate.timeout<br>(30) | Time to wait (in seconds) for previous process using the same port to terminate gracefully before killing it. |
 | extra.resource.directories<br>(_not set_) | Additional directories that Jetty will use as source for static resources. |
-| nflow.jetty.accessLog.directory<br>("log") | Directory where accesslogs are stored. Since 2.1.0 |
+| nflow.jetty.accesslog.directory<br>("log") | Directory where accesslogs are stored. Since 2.1.0 |
 
 ## <a name="database"></a>Database
 
