@@ -18,14 +18,6 @@ Common property values for all environments can also be set to a file *common.pr
 
 Properties whose name ends to _.ms_ define milliseconds. The default value is in parenthesis after the property name.
 
-### <a name="nflow-profiles-nflow-engine"></a>nflow-engine spring profiles
-
-| Profile       | Description |
-| ------------- | ----------- |
-| nflow.db.mysql | Enables MySQL database support |
-| nflow.db.postgresql | Enables PostgreSQL database support |
-| nflow.db.oracle | Enables Oracle database support (experimental) |
-
 ### <a name="nflow-properties-nflow-engine"></a>nflow-engine
 
 | Property name | Description |
@@ -57,7 +49,7 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | nflow.unknown.workflow.type.retry.delay.minutes<br>(60) | Time to wait in minutes until trying to retry a workflow that has an unknown type. |
 | nflow.unknown.workflow.state.retry.delay.minutes<br>(60) | Time to wait in minutes until trying to retry a workflow that is in unknown state. |
 
-### nflow-rest-api
+### <a name="nflow-properties-nflow-rest-api"></a>nflow-rest-api
 
 | Property name | Description |
 | ------------- | ----------- |
@@ -69,7 +61,7 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | ------------- | ----------- |
 | jmx | Enables JMX statistics. |
 
-### nflow-jetty properties
+### <a name="nflow-properties-nflow-jetty"></a>nflow-jetty properties
 
 | Property name | Description |
 | ------------- | ----------- |
@@ -118,7 +110,15 @@ sudo systemctl reload postgresql.service
 
 ### <a name="database-initialize-and-use-nflow-database"></a>Initialize and Use nFlow Database
 
-After creating nFlow database, override the default nFlow database properties whose name is prefixed by _nflow.db_ as described [above](#nflow-properties).
+After creating nFlow database, override the default nFlow database properties whose name is prefixed by _nflow.db_ (see [nflow-engine properties](#nflow-properties-nflow-engine)). Also set the Spring profile that matches your database (e.g. _-Dspring.profiles.active=nflow.db.mysql_ for MySQL).
+
+**<a name="nflow-profiles-nflow-engine"></a>Database Spring profiles**
+
+| Profile       | Description |
+| ------------- | ----------- |
+| nflow.db.mysql | Enables MySQL database support |
+| nflow.db.postgresql | Enables PostgreSQL database support |
+| nflow.db.oracle | Enables Oracle database support (experimental) |
 
 There're two options for creating nFlow database structures:
  1. Start nFlow with _nflow.db.create_on_startup_ property set to true: missing database objects will be created automatically.
