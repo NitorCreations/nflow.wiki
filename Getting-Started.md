@@ -10,7 +10,6 @@
   * [Implementation Class and States Declarations](#implementation-class-and-states-declarations)
   * [Settings and State Transitions](#settings-and-state-transitions)
   * [State Handler Methods](#state-handler-methods)
-  * [Child Workflows](#child-workflows)
 * [Interacting with nFlow](#interacting-with-nflow)
   * [NextAction -class](#nextaction-class)
   * [StateExecution -interface](#stateexecution-interface)
@@ -132,20 +131,6 @@ public NextAction finishCreditApplication(StateExecution execution, @StateVar(va
 public void done(StateExecution execution, @StateVar(value=VAR_KEY) WorkflowInfo info)
 public void error(StateExecution execution, @StateVar(value=VAR_KEY) WorkflowInfo info)
 ```
-
-### <a name="child-workflows"></a>Child Workflows
-
-In addition to defining and scheduling the next state execution, the state handler methods may create child workflows by calling `StateExecution.addChildWorkflows()`. The child workflows are workflow instances that are executed independently of the parent workflow, allowing asynchronous and concurrent processing of tasks related to the workflow.
-
-Even though the execution of the child workflows is independent, nFlow provides methods to coordinate the execution of the parent and child workflows. For example, the child workflows may notify the parent workflow when they reach a final state by calling `StateExecution.wakeUpParentWorkflow()`, and the parent workflow can get the child workflows by calling `StateExecution.getAllChildWorkflows()` or `StateExecution.queryChildWorkflows()`.
-
-nFlow guarantees that the child workflows are created if and only if the state method is processed successfully. nFlow also guarantees that calling `StateExecution.wakeUpParentWorkflow()` multiple times will wake up the parent only once, unless the parent workflow execution was started before the last wake up call. In other words, the parent is always woken up if and only if needed. However, nFlow does not enforce calling the `StateExecution.wakeUpParentWorkflow()` - it is up to the child workflow to call it if needed. In some cases the parent workflow may proceed to final state before the child workflows are completed, in which case there is no need to wake up the parent from the child workflows. The parent workflow may also be scheduled to check the child workflow statuses after some time to handle the case where the child workflows fail to finish.
-
-The child workflows can also create their own child workflows. nFlow does not limit the number of the child workflows nor the depth of the workflow hierarchy.
-
-nFlow Explorer supports child workflows by providing links from parent workflow to child workflows and vice versa. Archiving workflows support child workflows by only archiving workflow hierarchies that are completely in final state.
-
-For an example on how to use child workflows, see [FibonacciWorkflow.java](https://github.com/NitorCreations/nflow/blob/master/nflow-tests/src/main/java/com/nitorcreations/nflow/tests/demo/FibonacciWorkflow.java).
 
 ## <a name="interacting-with-nflow"></a>Interacting with nFlow
 
