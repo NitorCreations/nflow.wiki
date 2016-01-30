@@ -12,3 +12,8 @@ No bean named 'nflowDatabaseInitializer' is defined
 ```
 
 This may be caused by missing Spring profile that selects database engine. You should use one of these spring profiles `nflow.db.mysql`, `nflow.db.postgresql`, `nflow.db.oracle` or `nflow.db.h2`. E.g use this system property: ` -Dspring.profiles.active=nflow.db.mysql`.
+
+## How to include nflow-engine in my application without starting workflow processing?
+
+Set `nflow.autostart=false`, e.g use system property `-Dnflow.autostart=false` when starting application.
+With this property nflow instance won't start a dispatcher thread and thus nflow instance will not process any workflows.
