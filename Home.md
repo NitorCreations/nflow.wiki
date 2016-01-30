@@ -4,16 +4,15 @@
 * [Glossary of nFlow terms](https://github.com/NitorCreations/nflow/wiki/Glossary).
 * [Frequently Asked Questions (FAQ)](https://github.com/NitorCreations/nflow/wiki/FAQ).
 * [nFlow configuration properties](https://github.com/NitorCreations/nflow/wiki/Configuration).
-* [JavaDocs for the latest version](http://nitorcreations.github.io/nflow/apidocs/v1.2.0/).
+* [JavaDocs for the latest version](http://nitorcreations.github.io/nflow/apidocs/v2.0.0/).
 
 ## More Advanced Stuff
 
 * [nFlow REST API](https://github.com/NitorCreations/nflow/wiki/REST-API)
 * [nFlow database schema](https://github.com/NitorCreations/nflow/wiki/Database-Schema)
-
-## <a name="recommendations"></a>Best Practices
-
-* Do not make backward incompatible changes to existing workflow definitions. Instead, create a new workflow definition if the structure of the workflow would change.
+* [Workflow Hierarchies](https://github.com/NitorCreations/nflow/wiki/Workflow-Hierarchies)
+* [Archiving Workflow Instances](https://github.com/NitorCreations/nflow/wiki/Archiving-Workflow-Instances)
+* [Best Practises](https://github.com/NitorCreations/nflow/wiki/Best-Practises)
 
 ## <a name="versioning"></a>Versioning
 
