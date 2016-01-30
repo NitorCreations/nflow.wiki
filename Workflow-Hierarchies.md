@@ -1,5 +1,3 @@
-## Introduction
-
 More complex workflows can contain subsets of tasks that can be abstracted as workflows themselves. Workflow hierarchies enables you to divide a complex workflow into a parent workflow that creates child workflows. For example, a credit application workflow can contain a credit decision workflow as a child workflow. See glossary for [workflow hierarchy related terms](https://github.com/NitorCreations/nflow/wiki/Glossary#workflow-hierarchy-terms).
 
 ## Using Workflow Hierarchies
