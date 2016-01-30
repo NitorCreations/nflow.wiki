@@ -18,7 +18,6 @@
 * [Setting Up Your nFlow](#setting-up-your-nflow)
   * [Using Spring Framework](#using-spring-framework)
   * [Without Spring Framework](#without-spring-framework)
-* [Archiving](#archiving)
 
 ## <a name="one-minute-guide"></a>1 Minute Guide
 
@@ -179,13 +178,3 @@ If you don't want to learn Spring, you can only use [Full nFlow Stack](#usage-sc
 Define a start class for nFlow like in [1 Minute Guide](#one-minute-guide). Then add the fully qualified class names of your WorkflowDefinitions in a text file. Package the text file with nFlow and define the name of the text in nFlow property called `nflow.non_spring_workflows_filename`. 
 
 See `nflow-tests`-module for an example.
-
-## <a name="archiving"></a>Archiving
-
-Workflow instance archiving is a maintenance process that moves finished workflow hierarchies that have been inactive for some time period to archive tables in the database. The purpose of archiving is to avoid growing the database table infinitely to maintain nFlow performace.
-
-nFlow does not automatically perform archiving, it must be triggered either programmatically or manually via Java or REST API. There are two parameters controlling the archiving process: `olderThan` defines how long the workflow must have been inactive to be eligible for archiving, and `batchSize` defines how many workflow hierarchies are moved to archive tables in one transaction.
-
-Workflows hierarchies are always archived as one unit. If any workflow in the hierarchy has been modified after the `olderThan` limit, the hierarchy will not be archived. The hierarchy will also be counted as one regarding the `batchSize` limit, regardless of how many child workflows it has.
-
-Archiving moves data from tables `nflow_workflow`, `nflow_workflow_action` and `nflow_workflow_state` to tables `nflow_archive_workflow`, `nflow_archive_workflow_action` and `nflow_archive_workflow_state`. The archive tables contain exactly the same columns as the source tables.
