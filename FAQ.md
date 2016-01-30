@@ -11,4 +11,4 @@ No bean named 'nflowDatabaseInitializer' is defined; nested exception is org.spr
 No bean named 'nflowDatabaseInitializer' is defined
 ```
 
-This may be caused by missing Spring profile that selects database engine. You should use one of these spring profiles `nflow.db.mysql`, `nflow.db.postgresql` or `nflow.db.h2`. E.g use this system property: ` -Dspring.profiles.active=nflow.db.mysql`.
+This may be caused by missing Spring profile that selects database engine. You should use one of these spring profiles `nflow.db.mysql`, `nflow.db.postgresql`, `nflow.db.oracle` or `nflow.db.h2`. E.g use this system property: ` -Dspring.profiles.active=nflow.db.mysql`.
