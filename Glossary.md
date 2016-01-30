@@ -1,4 +1,11 @@
-## Workflows terms
+## Categories
+
+* [Workflow terms](#workflow-terms)
+* [Deployment terms](#deployment-terms)
+* [Workflow hierarchy terms](#workflow-hierarchy-terms)
+* [Advanced terms](#advanced-terms)
+
+## <a name="workflow-terms"></a>Workflow terms
 
 ### Workflow
 Workflow is a collection of tasks whose execution is orchestrated in a predefined manner. Tasks can be executed automatically (by computer) or manually (by human). Credit application process is an example of a workflow: it contains tasks starting from receiving the application and ending to granting or declining the loan.
@@ -40,7 +47,7 @@ Every change to the workflow instance is recorded as a workflow instance action.
 * **externalChange:** Recorded when the workflow instance was updated by user, for example via REST API.
 * **recovery:** Recorded when another nFlow node continued executing the workflow instance that was locked by another nFlow node. This should happen only if the original nFlow node was shut down in uncontrolled way.
 
-## Deployment terms
+## <a name="deployment-terms"></a>Deployment terms
 
 ### Executor group
 Executor group contains nFlow nodes that manage the same workflow instances and have the same workflow definitions. They share the same database and monitor each other through database stored heart beats. For example, you can have an executor group for workflows of a single application or business domain.
@@ -54,7 +61,7 @@ Executor is a thread that processes workflow instances inside nFlow node.
 ### Dispatcher
 Dispatcher is a thread that loads executable workflow instances from the database and assigns them to executors for processing.
 
-## Workflow hierarchy terms
+## <a name="workflow-hierarchy-terms"></a>Workflow hierarchy terms
 
 ### Workflow hierarchy
 Workflow instances that belong together but are executed independently by nFlow. Workflow hierarchy consists of one root workflow instance and any number of child workflow instances. For example, a shopping cart delivery workflow could start a child workflow for delivering each shopping cart item.
@@ -68,7 +75,7 @@ Parent workflow is a workflow instance that has one to many child workflows. Par
 ### Child workflow
 Child workflow is a workflow that has a parent workflow. Child workflow may also be a parent workflow, when it has child workflows of it's own. Child workflow has a link to its parent workflow and to the root workflow of the workflow hierarchy.
 
-## Advanced terms
+## <a name="advanced-terms"></a>Advanced terms
 
 ### Archiving
 Workflow instance archiving is a maintenance process that moves finished workflow hierarchies that have been inactive for some time period to archive tables in the database.
