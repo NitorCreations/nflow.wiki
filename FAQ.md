@@ -15,5 +15,5 @@ This may be caused by missing Spring profile that selects database engine. You s
 
 ## How to include nflow-engine in my application without starting workflow processing?
 
-Set `nflow.autostart=false`, e.g use system property `-Dnflow.autostart=false` when starting application.
-With this property nflow instance won't start a dispatcher thread and thus nflow instance will not process any workflows.
+Set `nflow.autostart=false`, e.g use system property `-Dnflow.autostart=false` when starting your application.
+With this property nFlow instance won't start a dispatcher thread and thus the instance will not process any workflows.
