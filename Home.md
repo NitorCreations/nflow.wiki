@@ -4,11 +4,11 @@
 * [Glossary of nFlow terms](https://github.com/NitorCreations/nflow/wiki/Glossary).
 * [Frequently Asked Questions (FAQ)](https://github.com/NitorCreations/nflow/wiki/FAQ).
 * [nFlow configuration properties](https://github.com/NitorCreations/nflow/wiki/Configuration).
-* [JavaDocs for the latest version](http://nitorcreations.github.io/nflow/apidocs/v2.0.0/).
+* [JavaDocs for the latest version](http://nitorcreations.github.io/nflow/apidocs/current/).
 
 ## More Advanced Stuff
 
-* [nFlow REST API](https://github.com/NitorCreations/nflow/wiki/REST-API)
+* [nFlow REST API](http://nitorcreations.github.io/nflow/rest-apidocs/current/)
 * [nFlow database schema](https://github.com/NitorCreations/nflow/wiki/Database-Schema)
 * [Workflow Hierarchies](https://github.com/NitorCreations/nflow/wiki/Workflow-Hierarchies)
 * [Archiving Workflow Instances](https://github.com/NitorCreations/nflow/wiki/Archiving-Workflow-Instances)
