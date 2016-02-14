@@ -6,7 +6,7 @@
 
 [FAQ](https://github.com/NitorCreations/nflow/wiki/FAQ)
 
-[JavaDocs](http://nitorcreations.github.io/nflow/apidocs/v2.0.0/)
+[JavaDocs](http://nitorcreations.github.io/nflow/apidocs/current/)
 
 [Glossary](https://github.com/NitorCreations/nflow/wiki/Glossary)
 
