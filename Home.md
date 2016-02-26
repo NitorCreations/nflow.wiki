@@ -16,7 +16,7 @@
 
 ## <a name="versioning"></a>Versioning
 
-nFlow uses [Semantic Versioning Specification (SemVer)](http://semver.org/). First nFlow production deployments have been done and the latest released major version is 2.
+nFlow uses [Semantic Versioning Specification (SemVer)](http://semver.org/). First nFlow production deployments have been done and the latest released major version is 3.
 
 <a href="https://github.com/NitorCreations/nflow/blob/master/CHANGELOG.md">CHANGELOG.md</a> contains the version history.
 
