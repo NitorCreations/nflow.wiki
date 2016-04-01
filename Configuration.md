@@ -41,6 +41,7 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | nflow.autostart<br>(true) | Controls whether the workflow dispatcher is automatically started when the Spring application starts up. |
 | nflow.executor.timeout.seconds<br>(900) | The time after which the executor is considered as terminated unless it updates it's active timestamp in the database. If the timeout happens, other executors in the same executor group can start recovering the workflow instances of the terminated executor. |
 | nflow.executor.keepalive.seconds<br>(60) | Interval of executor activity updates to the database. This defines the minimum value, the actual interval may be longer depending on how long it takes to dispatch the workflows for processing from the database. |
+| nflow.executor.stuckThreadThreshold.seconds<br>(60) | The time after which a stack trace is logged for executor threads that may be stuck, e.g. when executor has been processing the same workflow state method. The number of potentially stuck executor threads is also logged. |
 | nflow.db.h2.tcp.port<br>(8043) | Server port for the H2 database. |
 | nflow.db.h2.console.port<br>(8044) | Port for the H2 database console. |
 | nflow.db.idle_timeout_seconds<br>(600) | Database connection pool idle timeout. |
