@@ -55,6 +55,8 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | Property name | Description |
 | ------------- | ----------- |
 | nflow.rest.allow.origin<br>(*) | The value for the Access-Control-Allow-Origin header in the HTTP response. |
+| nflow.rest.cors.enabled<br>true | Controls whether CORS headers are added to nFlow REST API HTTP responses. |
+| nflow.rest.allow.headers<br>X-Requested-With, Content-Type, Origin, Referer, User-Agent, Accept | The value for the Access-Control-Allow-Headers header in the HTTP response. |
 
 ### <a name="nflow-profiles-nflow-jetty"></a>nflow-jetty spring profiles
 
