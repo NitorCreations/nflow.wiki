@@ -59,13 +59,13 @@ Full blown nFlow running on embedded Jetty (nflow-jetty -module).
 
 In nFlow terminology, you have workflow definitions and instances. A workflow definition is Java class that contains the implementation of a business process (e.g. credit application process). A workflow instance is a runtime instance of the business process (e.g. credit application from a certain customer). As a developer, you need to implement the workflow definition after which the workflow instances can be submitted through nflow-engine API or nflow-rest-api services.
 
-A workflow can be composed of human tasks (e.g. accept application), technical tasks (e.g. call REST service) or both of these tasks. A simple workflow that involves creating a credit application, the credit decision, possible money transfer and finally closing the credit application is illustrated below. The Java code for `CreditApplicationWorkflow` can be found from [nflow-tests -module](https://github.com/NitorCreations/nflow/blob/master/nflow-tests/src/main/java/com/nitorcreations/nflow/tests/demo/CreditApplicationWorkflow.java).
+A workflow can be composed of human tasks (e.g. accept application), technical tasks (e.g. call REST service) or both of these tasks. A simple workflow that involves creating a credit application, the credit decision, possible money transfer and finally closing the credit application is illustrated below. The Java code for `CreditApplicationWorkflow` can be found from [nflow-tests -module](https://github.com/NitorCreations/nflow/blob/master/nflow-tests/src/main/java/io/nflow/tests/demo/CreditApplicationWorkflow.java).
 
 ![](https://github.com/NitorCreations/nflow/blob/master/nflow-documentation/userguide/userguide-example-workflow.png)
 
 ### <a name="implementation-class-and-states-declarations"></a>Implementation Class and States Declarations
 
-`CreditApplicationWorkflow` begins by extending [`WorkflowDefinition`](https://github.com/NitorCreations/nflow/blob/master/nflow-engine/src/main/java/com/nitorcreations/nflow/engine/workflow/WorkflowDefinition.java) which is the base class for all workflow implementations in nFlow. The state space of the workflow is enumerated after the class declaration. In this example, the states are also given a type and documentation. The following state types are supported (`WorkflowStateType`-enumeration):
+`CreditApplicationWorkflow` begins by extending [`WorkflowDefinition`](https://github.com/NitorCreations/nflow/blob/master/nflow-engine/src/main/java/io/nflow/engine/workflow/WorkflowDefinition.java) which is the base class for all workflow implementations in nFlow. The state space of the workflow is enumerated after the class declaration. In this example, the states are also given a type and documentation. The following state types are supported (`WorkflowStateType`-enumeration):
  * **start:** Initial state of a workflow that is executed and retried automatically by nFlow. The workflow processing continues to the next state based on business logic implemented in the state method.
  * **normal:** A state of a workflow that is executed and retried automatically by nFlow. The workflow processing continues to the next state based on business logic implemented in the state method.
  * **manual:** A state that requires external action, usually a human task. nFlow executes the state method (if it exists) and then waits for the state to be update externally.
@@ -108,7 +108,7 @@ public CreditApplicationWorkflow() {
 
 ### <a name="state-handler-methods"></a>State Handler Methods
 
-For each start and normal state there must exist a state handler method with the same name. For manual and end states the state handler method is optional. The state handler method must be a `public` method that returns [`NextAction`](https://github.com/NitorCreations/nflow/blob/master/nflow-engine/src/main/java/com/nitorcreations/nflow/engine/workflow/definition/NextAction.java) (start and normal states) or void (manual and end states) and takes [`StateExecution`](https://github.com/NitorCreations/nflow/blob/master/nflow-engine/src/main/java/com/nitorcreations/nflow/engine/workflow/StateExecution.java) as an argument. `NextAction` class contains static methods for creating return values that control nFlow execution, like `NextAction.moveToState(...)`, `NextAction.retryAfter(...)` etc. `StateExecution` contains the main interface through which workflow implementation can interact with nFlow (see next section). `StateExecution` can be followed by optional state variable definitions ([see state variables](#state-variables)).
+For each start and normal state there must exist a state handler method with the same name. For manual and end states the state handler method is optional. The state handler method must be a `public` method that returns [`NextAction`](https://github.com/NitorCreations/nflow/blob/master/nflow-engine/src/main/java/io/nflow/engine/workflow/definition/NextAction.java) (start and normal states) or void (manual and end states) and takes [`StateExecution`](https://github.com/NitorCreations/nflow/blob/master/nflow-engine/src/main/java/io/nflow/engine/workflow/StateExecution.java) as an argument. `NextAction` class contains static methods for creating return values that control nFlow execution, like `NextAction.moveToState(...)`, `NextAction.retryAfter(...)` etc. `StateExecution` contains the main interface through which workflow implementation can interact with nFlow (see next section). `StateExecution` can be followed by optional state variable definitions ([see state variables](#state-variables)).
 
 Each start and normal state handler method must define and schedule the next state execution by returning a valid `NextAction` value. For instance, `CreditApplicationWorkflow.createCreditApplication()` defines that the next state, acceptCreditApplication, is executed immediately. Manual and final state handler methods (e.g. acceptCreditApplication and error) are optional. These methods do not need to return any value because nFlow will stop processing the workflow after the state method is executed.
 
@@ -165,9 +165,9 @@ Optionally you can define `@StateVar`-annotated POJOs (must have zero argument c
 ### <a name="using-spring-framework"></a>Using Spring Framework
 
 Spring is the preferred way of integrating nFlow with your own application. You need to import/declare a Spring configuration bean in your Spring application context. The configuration bean type depends on the usage scenario (see section [Usage Scenarios](#usage-scenarios)) that you selected.
- * `com.nitorcreations.nflow.engine.config.EngineConfiguration` ([Embedded Engine Only](#usage-scenarios-embedded-engine-only))
- * `com.nitorcreations.nflow.rest.config.RestConfiguration` ([Inside Your Application Server](#usage-scenarios-inside-your-application-server))
- * `com.nitorcreations.nflow.jetty.config.NflowJettyConfiguration` ([Full nFlow Stack](#usage-scenarios-full-nflow-stack))
+ * `io.nflow.engine.config.EngineConfiguration` ([Embedded Engine Only](#usage-scenarios-embedded-engine-only))
+ * `io.nflow.rest.config.RestConfiguration` ([Inside Your Application Server](#usage-scenarios-inside-your-application-server))
+ * `io.nflow.jetty.config.NflowJettyConfiguration` ([Full nFlow Stack](#usage-scenarios-full-nflow-stack))
 
 nFlow will autodetect your `WorkflowDefinitions` that are defined as Spring beans in the same Spring application context.
 
