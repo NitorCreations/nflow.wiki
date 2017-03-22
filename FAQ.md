@@ -17,3 +17,15 @@ This may be caused by missing Spring profile that selects database engine. You s
 
 Set `nflow.autostart=false`, e.g use system property `-Dnflow.autostart=false` when starting your application.
 With this property nFlow instance won't start a dispatcher thread and thus the instance will not process any workflows.
+
+## Why `WorkflowState` symbol is not found?
+
+```
+error: cannot find symbol
+    public enum State implements WorkflowState {
+                                 ^
+  symbol:   class WorkflowState
+  location: class MyWorkflow
+```
+
+Use fully qualified class name for io.nflow.engine.workflow.definition.WorkflowState. This seems to be a JDK bug.
