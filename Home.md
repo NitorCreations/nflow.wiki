@@ -13,6 +13,7 @@
 * [Workflow Hierarchies](https://github.com/NitorCreations/nflow/wiki/Workflow-Hierarchies)
 * [Archiving Workflow Instances](https://github.com/NitorCreations/nflow/wiki/Archiving-Workflow-Instances)
 * [Best Practises](https://github.com/NitorCreations/nflow/wiki/Best-Practises)
+* [Workflow dispatcher](https://github.com/NitorCreations/nflow/wiki/Workflow-dispatcher)
 
 ## <a name="versioning"></a>Versioning
 
