@@ -8,7 +8,7 @@ Table `nflow_workflow` contains one row for each workflow instance.
 | status | The status of the workflow instance, see values below |
 | type| Type of workflow |
 | business_key| Business key |
-| external_id | Unique id for workflow instance |
+| external_id | External identifier of the workflow instance (must be unique within `type` and `executor_group`) |
 | state | Current state |
 | state_text | Reason why current state was set |
 | next_activation | Time when next processing is scheduled. If null, no processing is scheduled |
