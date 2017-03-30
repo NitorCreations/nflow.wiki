@@ -14,6 +14,7 @@
 * [Archiving Workflow Instances](https://github.com/NitorCreations/nflow/wiki/Archiving-Workflow-Instances)
 * [Best Practises](https://github.com/NitorCreations/nflow/wiki/Best-Practises)
 * [Workflow dispatcher](https://github.com/NitorCreations/nflow/wiki/Workflow-dispatcher)
+* [Workflow signals](https://github.com/NitorCreations/nflow/wiki/Workflow-signals)
 
 ## <a name="versioning"></a>Versioning
 
