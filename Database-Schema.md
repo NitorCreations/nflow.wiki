@@ -21,6 +21,7 @@ Table `nflow_workflow` contains one row for each workflow instance.
 | parent_workflow_id | The id of the parent workflow of this child workflow. Null for root workflows. |
 | parent_action_id | The id of the action that created this child workflow. Null for root workflows. |
 | external_next_activation | Next activation time set by some external process (e.g. not the nFlow engine) |
+| workflow_signal | Signal value for this instance. The meaning of different values depends on workflow definition. The value is not used by nFlow Engine. |
 
 | Status | Description |
 |-------|-------------|
