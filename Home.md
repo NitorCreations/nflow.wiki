@@ -15,6 +15,7 @@
 * [Best Practises](https://github.com/NitorCreations/nflow/wiki/Best-Practises)
 * [Workflow dispatcher](https://github.com/NitorCreations/nflow/wiki/Workflow-dispatcher)
 * [Workflow signals](https://github.com/NitorCreations/nflow/wiki/Workflow-signals)
+* [Workflow definition settings](https://github.com/NitorCreations/nflow/wiki/Workflow-definition-settings)
 
 ## <a name="versioning"></a>Versioning
 
