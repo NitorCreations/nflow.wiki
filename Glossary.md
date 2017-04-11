@@ -47,6 +47,9 @@ Every change to the workflow instance is recorded as a workflow instance action.
 * **externalChange:** Recorded when the workflow instance was updated by user, for example via REST API.
 * **recovery:** Recorded when another nFlow node continued executing the workflow instance that was locked by another nFlow node. This should happen only if the original nFlow node was shut down in uncontrolled way.
 
+### Workflow signal
+See [Workflow signals](https://github.com/NitorCreations/nflow/wiki/Workflow-signals)
+
 ## <a name="deployment-terms"></a>Deployment terms
 
 ### Executor group
