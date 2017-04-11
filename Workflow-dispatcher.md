@@ -1,6 +1,6 @@
 # What is it?
 
-Workflow dispatcher is a component responsible for fetching workflow instances from the database and passing them to the workflow instance executor to be processed.
+Workflow dispatcher is a component responsible for fetching workflow instances from ``nflow_workflow`` table of the nFlow database and passing them to the workflow instance executor to be processed.
 
 Every nFlow node that does not have nflow.autostart=false in the properties runs an instance of workflow dispatcher.
 
@@ -13,7 +13,7 @@ The main requirements for the dispatchers are as follows:
 Workflow dispatcher runs in a single thread. First it runs a database query to get a number of workflow instances that can be processed, and then reserves the workflow instances for this node. Workflow instance can be processed when
 * it has not been reserved by any node yet (`executor_id` is null)
 * it is due for processing (`next_activation` <= `current_timestamp`)
-* `status` is either `created` or `in_progress` and
+* `status` is either `created` or `inProgress` and
 * it belongs to the same executor group as the dispatcher.
 
 Workflow instance is reserved by setting the `executor_id`. Only instances for which the `executor_id` is successfully updated will be passed to the workflow instance executor. If there are no instances to be processed or this dispatcher failed to reserve any, the dispatcher will sleep for a while before trying again. The sleep time (in milliseconds) is a random value between 0 and the value of `nflow.dispatcher.sleep.ms` configuration property.
