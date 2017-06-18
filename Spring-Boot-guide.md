@@ -1,4 +1,4 @@
-[https://projects.spring.io/spring-boot/](https://projects.spring.io/spring-boot/) is a popular way for creating stand-alone Spring applications. This page contains instructions for setting up nFlow on top of vanilla Spring Boot project using Gradle.
+[Spring Boot](https://projects.spring.io/spring-boot/) is a popular way for creating stand-alone Spring applications. This page contains instructions for setting up nFlow on top of vanilla Spring Boot project using Gradle.
 
 # Bare minimum example
 
