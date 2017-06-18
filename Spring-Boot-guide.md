@@ -2,7 +2,7 @@
 
 # Bare minimum example
 
-The bare minimum includes the bare minimum nFlow engine configuration for Spring Boot. The database is in-memory H2. The full working example can be found from [nFlow Github repository](https://github.com/NitorCreations/nflow/tree/master/nflow-examples/spring-boot/bare-minimum).
+The bare minimum includes the nFlow engine only configuration for Spring Boot. The database is in-memory H2. The full working example can be found from [nFlow Github repository](https://github.com/NitorCreations/nflow/tree/master/nflow-examples/spring-boot/bare-minimum).
 
 1. Generate Spring Boot application using [Initializr](http://start.spring.io/). Use Gradle and add JDBC and H2 dependencies.
 
@@ -24,7 +24,7 @@ compile("io.nflow:nflow-engine:4.2.0")
 @Import(EngineConfiguration.class)
 ```
 
-5. [Create example definition](#create-an-example-workflow) that increments and outputs a counter every 10 seconds.
+5. [Create an example workflow](#create-an-example-workflow) that increments and outputs a counter every 10 seconds.
 
 6. Build the Spring Boot application in command line:
 
@@ -64,7 +64,7 @@ compile("io.nflow:nflow-rest-api:4.2.0")
 @Import(RestConfiguration.class)
 ```
 
-5. [Create example definition](#create-an-example-workflow) that increments and outputs a counter every 10 seconds.
+5. [Create an example workflow](#create-an-example-workflow) that increments and outputs a counter every 10 seconds.
 
 6. nFlow uses internally two Jackson `ObjectMapper`s. Spring Boot needs to know the preferred `ObjectMapper` although Spring Boot is not used in this example for any JSON serialization. Just make one of the `ObjectMapper`s primary so that Spring Boot is happy.
 
@@ -218,7 +218,7 @@ public ExampleWorkflow exampleWorkflow() {
 }
 ```
 
-3. Create a new `ExampleWorkflow` instance by using `WorkflowInstanceFactory` and `WorkflowInstanceService` in the Spring Boot application
+3. Create a new `ExampleWorkflow` instance on application startup by using `WorkflowInstanceFactory` and `WorkflowInstanceService` in the Spring Boot application
 
 ```java
 @Inject
