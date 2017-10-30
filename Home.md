@@ -3,7 +3,7 @@
 * [Getting started guide](https://github.com/NitorCreations/nflow/wiki/Getting-Started)
 * [Glossary of nFlow terms](https://github.com/NitorCreations/nflow/wiki/Glossary)
 * [Frequently Asked Questions (FAQ)](https://github.com/NitorCreations/nflow/wiki/FAQ)
-* [nFlow configuration properties](https://github.com/NitorCreations/nflow/wiki/Configuration)
+* [nFlow configuration](https://github.com/NitorCreations/nflow/wiki/Configuration)
 * [JavaDocs for the latest version](http://nitorcreations.github.io/nflow/apidocs/current/)
 * [Spring Boot guide](https://github.com/NitorCreations/nflow/wiki/Spring-Boot-guide)
 
