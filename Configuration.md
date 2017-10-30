@@ -1,20 +1,19 @@
-## Table of Contents
+# Table of Contents
 
 * [nFlow Properties](#nflow-properties)
   * [nflow-engine](#nflow-properties-nflow-engine)
   * [nflow-rest-api](#nflow-properties-nflow-rest-api)
   * [nflow-jetty](#nflow-properties-nflow-jetty)
 * [Database](#database)
-  * [Create nFlow Database](#database-create-nflow-database)
-  * [Initialize and Use nFlow Database](#database-initialize-and-use-nflow-database)
+  * [Dedicated Database](#database-dedicated)
+  * [Reuse an Existing ```DataSource```](#database-reuse)
+  * [Create Database Structures](#database-initialize)
 * [Security](#security)
 * [Logging](#logging)
 
-## <a name="nflow-properties"></a>nFlow Properties
+# <a name="nflow-properties"></a>nFlow Properties
 
-Default values for nFlow properties can be overridden by adding *<env>*.properties file to classpath and specifying *env* as system property. For instance, add *dev.properties* to classpath and add *-Denv=dev* to JVM startup parameters. Similarly, you can override property values through system properties (e.g. *-Dnflow.db.user=mydbuser*).
-
-Common property values for all environments can also be set to a file *common.properties* on classpath.
+nFlow is mainly configured through Spring properties. The default values can be overridden by means provided by Spring Framework: e.g. redefine a property in your own ```PropertySource``` or in system properties (```-Dname=value```).
 
 Properties whose name ends to _.ms_ define milliseconds. The default value is in parenthesis after the property name.
 
@@ -78,7 +77,7 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | nflow.external.config<br>(_not set_) |  Location for external configuration properties. Examples: `classpath:/com/myco/foo.properties` or `file:/path/to/foo.properties`. Since 3.0.0 |
 | nflow.api.basepath<br>("/") | JAXRS server address. Since 4.2.0 |
 
-## <a name="database"></a>Database
+# <a name="database"></a>Database
 
 nFlow supports the following databases:
 * PostgreSQL (version 9.3.4 tested)
@@ -87,9 +86,13 @@ nFlow supports the following databases:
 * H2 (version 1.4.178 tested)
 * Oracle (version 11g experimental)
 
-### <a name="database-create-nflow-database"></a>Create nFlow Database
+You can either create a dedicated database for nFlow or reuse an existing ```DataSource```, when you embed nFlow in you application as a library. Then you also need to decide how nFlow database structures are created. See below for instructions.
 
-First you need to create a database for nFlow, unless you're using memory-based H2 which is suitable for development and testing. 
+## <a name="database-dedicated"></a>Dedicated Database
+
+### <a name="database-dedicated-create-nflow-database"></a>Create nFlow Database
+
+First you need to create a database for nFlow, unless you're using memory-based H2 which is suitable for development and testing.
 
 **MySQL 5.6 or newer, MariaDB 5.5 or newer**
 
@@ -115,7 +118,7 @@ sudo -u postgres createdb --echo --owner nflow nflow
 sudo systemctl reload postgresql.service
 ```
 
-### <a name="database-initialize-and-use-nflow-database"></a>Initialize and Use nFlow Database
+### <a name="database-dedicated-nflow-configuration"></a>nFlow Configuration
 
 After creating nFlow database, override the default nFlow database properties whose name is prefixed by _nflow.db_ (see [nflow-engine properties](#nflow-properties-nflow-engine)). Also set the Spring profile that matches your database (e.g. _-Dspring.profiles.active=nflow.db.mysql_ for MySQL).
 
@@ -127,15 +130,42 @@ After creating nFlow database, override the default nFlow database properties wh
 | nflow.db.postgresql | Enables PostgreSQL database support |
 | nflow.db.oracle | Enables Oracle database support (experimental) |
 
+## <a name="database-reuse"></a>Reuse an Existing ```DataSource```
+
+The exact solution depends on your configuration, but this section provides hints and guidelines.
+
+Basically you need to tell nFlow which ```DataSource``` and which database vendor is used. This can be achieved through Spring configuration (see below).
+
+```java
+@Configuration                                                            // 1.
+@DependsOn("flyway")                                                      // 2.
+public class NflowDatabaseConfiguration extends PgDatabaseConfiguration { // 3.
+    @Override                                                             //
+    @Bean                                                                 // 4.
+    @NFlow                                                                //
+    public DataSource nflowDatasource(Environment env, BeanFactory appCtx) {
+        return appCtx.getBean("hikariDatasource", DataSource.class);      // 5.
+    }
+}
+```
+**Comments**
+1. A standard Spring annotation for configurations.
+2. In this case, [Flyway](https://flywaydb.org/) manages the database schema, so it needs to be initialized before nFlow. If you're not using Flyway, you need to setup the dependency to your ```DataSource``` bean so that it is created before the configuration uses it.
+3. The database vendor (here: PostgreSQL) specific configuration is extended, which tells nFlow which database optimizations are used.
+4. Method ```nflowDatasource``` is overridden to return a reference to your existing ```DataSource``` instead of creating a new one.
+5. ```appCtx``` contains the existing ```DataSource``` as bean named ```hikariDatasource```, so we'll get and return it.
+
+## <a name="database-initialize"></a>Create Database Structures
+
 There're two options for creating nFlow database structures:
  1. Start nFlow with _nflow.db.create_on_startup_ property set to true: missing database objects will be created automatically.
  2. Connect to the database using your favourite client and execute the database specific DDL in _nflow-engine/src/main/resources/scripts/db_ directory.
 
-## <a name="security"></a>Security
+# <a name="security"></a>Security
 
 Currently nFlow does not come with any security framework. You can add your own layer of security e.g. through Spring Security if you wish.
 
-## <a name="logging"></a>Logging
+# <a name="logging"></a>Logging
 
 nFlow implements logging via [SLF4J](http://www.slf4j.org/) API. [nflow-jetty](https://github.com/NitorCreations/nflow/tree/master/nflow-jetty) uses [Logback](http://logback.qos.ch/) as the logging implementation.
 
