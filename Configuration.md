@@ -17,7 +17,7 @@ nFlow is mainly configured through Spring properties. The default values can be 
 
 Properties whose name ends to _.ms_ define milliseconds. The default value is in parenthesis after the property name.
 
-### <a name="nflow-properties-nflow-engine"></a>nflow-engine
+### <a name="nflow-properties-nflow-engine"></a>nflow-engine (basic)
 
 | Property name | Description |
 | ------------- | ----------- |
@@ -48,6 +48,14 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | nflow.illegal.state.change.action<br>(log) | Action to take when executing a state change that has not been explicitly permitted for the workflow. Value can be "ignore" (do nothing), "log" (default, log a warning) or "fail" (move workflow instance to error state). |
 | nflow.unknown.workflow.type.retry.delay.minutes<br>(60) | Time to wait in minutes until trying to retry a workflow that has an unknown type. |
 | nflow.unknown.workflow.state.retry.delay.minutes<br>(60) | Time to wait in minutes until trying to retry a workflow that is in unknown state. |
+
+### <a name="nflow-properties-nflow-engine"></a>nflow-engine (advanced)
+
+| Property name | Description |
+| ------------- | ----------- |
+| nflow.executor.host.length<br>(-1) | The length of the host field in the nflow_executor table in the nFlow database, only needed if then dynamic field length calculation does not work |
+| nflow.workflow.instance.state.text.length<br>(-1) | The length of the state_text field in the nflow_workflow_instance table in the nFlow database, only needed if then dynamic field length calculation does not work |
+| nflow.workflow.action.state.text.length<br>(-1) | The length of the state_text field in the nflow_workflow_action table in the nFlow database, only needed if then dynamic field length calculation does not work |
 
 ### <a name="nflow-properties-nflow-rest-api"></a>nflow-rest-api
 
