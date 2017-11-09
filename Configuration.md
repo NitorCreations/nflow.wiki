@@ -1,7 +1,8 @@
 # Table of Contents
 
 * [nFlow Properties](#nflow-properties)
-  * [nflow-engine](#nflow-properties-nflow-engine)
+  * [nflow-engine (basic)](#nflow-properties-nflow-engine)
+  * [nflow-engine (advanced)](#nflow-properties-nflow-engine-advanced)
   * [nflow-rest-api](#nflow-properties-nflow-rest-api)
   * [nflow-jetty](#nflow-properties-nflow-jetty)
 * [Database](#database)
@@ -49,7 +50,7 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | nflow.unknown.workflow.type.retry.delay.minutes<br>(60) | Time to wait in minutes until trying to retry a workflow that has an unknown type. |
 | nflow.unknown.workflow.state.retry.delay.minutes<br>(60) | Time to wait in minutes until trying to retry a workflow that is in unknown state. |
 
-### <a name="nflow-properties-nflow-engine"></a>nflow-engine (advanced)
+### <a name="nflow-properties-nflow-engine-advanced"></a>nflow-engine (advanced)
 
 | Property name | Description |
 | ------------- | ----------- |
