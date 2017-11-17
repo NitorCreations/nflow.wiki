@@ -38,6 +38,7 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | nflow.dispatcher.executor.queue.size<br>(2 x nflow.executor.thread.count) | Workflow dispatcher queue size. |
 | nflow.dispatcher.executor.queue.wait_until_threshold<br>(nflow.dispatcher.executor.queue.size / 2) | The dispatcher will wait as long as the queue size is above this limit before dispatching more workflows to be processed. |
 | nflow.dispatcher.executor.thread.keepalive.seconds<br>(0) | The time before idle executor threads are terminated from the pool. 0 means that the threads are never terminated. |
+| nflow.autoinit<br>(true) | Controls whether workflow definitions should automatically be fetched from the database during Spring bean initialization. |
 | nflow.autostart<br>(true) | Controls whether the workflow dispatcher is automatically started when the Spring application starts up. |
 | nflow.executor.timeout.seconds<br>(900) | The time after which the executor is considered as terminated unless it updates it's active timestamp in the database. If the timeout happens, other executors in the same executor group can start recovering the workflow instances of the terminated executor. |
 | nflow.executor.keepalive.seconds<br>(60) | Interval of executor activity updates to the database. This defines the minimum value, the actual interval may be longer depending on how long it takes to dispatch the workflows for processing from the database. |
