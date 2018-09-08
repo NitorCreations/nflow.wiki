@@ -50,6 +50,7 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | nflow.illegal.state.change.action<br>(log) | Action to take when executing a state change that has not been explicitly permitted for the workflow. Value can be "ignore" (do nothing), "log" (default, log a warning) or "fail" (move workflow instance to error state). |
 | nflow.unknown.workflow.type.retry.delay.minutes<br>(60) | Time to wait in minutes until trying to retry a workflow that has an unknown type. |
 | nflow.unknown.workflow.state.retry.delay.minutes<br>(60) | Time to wait in minutes until trying to retry a workflow that is in unknown state. |
+| nflow.executor.stuckThreadThreshold.seconds<br>(60) | Retry delay after failure in new workflow instance state saving |
 
 ### <a name="nflow-properties-nflow-engine-advanced"></a>nflow-engine (advanced)
 
