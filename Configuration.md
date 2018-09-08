@@ -84,9 +84,9 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | terminate.timeout<br>(30) | Time to wait (in seconds) for previous process using the same port to terminate gracefully before killing it. |
 | extra.resource.directories<br>(_not set_) | Additional directories that Jetty will use as source for static resources. |
 | nflow.jetty.accesslog.directory<br>("log") | Directory where accesslogs are stored. Since 3.0.0 |
-| nflow.swagger.basepath<br>("/api") | Swagger basepath for REST services. Must point to path to which services from nflow-rest-api are installed. Since 3.0.0 |
+| nflow.swagger.basepath<br>("/api") | Swagger basepath for REST services. Must point to path to which services from nflow-rest-api are installed. Since 3.0.0, removed in 5.0.0. |
 | nflow.external.config<br>(_not set_) |  Location for external configuration properties. Examples: `classpath:/com/myco/foo.properties` or `file:/path/to/foo.properties`. Since 3.0.0 |
-| nflow.api.basepath<br>("/") | JAXRS server address. Since 4.2.0 |
+| nflow.api.basepath<br>("/") | JAXRS server address. Since 4.2.0, removed in 5.0.0. |
 
 # <a name="database"></a>Database
 
