@@ -25,7 +25,7 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | nflow.executor.group<br>(nflow) | nFlow Instances that process same workflows have same executor group name. |
 | nflow.dispatcher.sleep.ms<br>(1000) | Polling frequency for new workflow activations, when no new activations are found |
 | nflow.db.driver<br>(_autoselect between h2, mysql or postgresql DataSource_) | Fully qualified class name of datasource |
-| nflow.db.url<br>(_autoselect between jdbc: <br>h2:mem:test <br>mysql://localhost/nflow <br>postgresql://localhost/nflow_) | nFlow database JDBC URL |
+| nflow.db.url<br>(_autoselect between jdbc: <br>h2:mem:test <br>mysql://localhost/nflow <br>postgresql://localhost/nflow <br>sqlserver://localhost;databaseName=nflow <br>oracle:thin:@//localhost:1521/XE_) | nFlow database JDBC URL |
 | nflow.db.user<br>(sa) | nFlow database user |
 | nflow.db.password<br>(_empty_) | nFlow database user password |
 | nflow.db.max_pool_size<br>(4) | Maximum size of database connection pool |
