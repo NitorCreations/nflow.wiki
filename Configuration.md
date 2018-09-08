@@ -95,6 +95,7 @@ nFlow supports the following databases:
 * MySQL (version 5.7.10 tested)
 * MariaDB (MariaDB version 10.0 tested)
 * H2 (version 1.4.178 tested)
+* Microsoft SQL Server 2017 (tested with the latest CU of the latest GA release, see https://hub.docker.com/r/microsoft/mssql-server-linux/)
 * Oracle (version 11g experimental)
 
 You can either create a dedicated database for nFlow or reuse an existing ```DataSource```, when you embed nFlow in you application as a library. Then you also need to decide how nFlow database structures are created. See below for instructions.
