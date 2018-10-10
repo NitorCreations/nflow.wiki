@@ -45,3 +45,11 @@ Include `javax.activation` library. It seems that they are no longer part of the
 
 Nothing special happens to child workflows, they continue execute normally.
 
+
+# What is the difference between `businessId` and `externalId`?
+
+TODO
+
+# Is the code in end states executed?
+
+Yes
