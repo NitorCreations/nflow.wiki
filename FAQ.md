@@ -29,3 +29,14 @@ error: cannot find symbol
 ```
 
 Use fully qualified class name for io.nflow.engine.workflow.definition.WorkflowState. This seems to be a JDK bug.
+
+## How to fix exception `java.lang.NoClassDefFoundError: javax/activation/DataSource` with JDK 10?
+
+Include `javax.activation` library. It seems that they are no longer part of the JDK 10.
+```
+<dependency>
+    <groupId>javax.activation</groupId>
+    <artifactId>activation</artifactId>
+    <version>1.1.1</version>
+</dependency>
+```
