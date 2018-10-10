@@ -40,3 +40,8 @@ Include `javax.activation` library. It seems that they are no longer part of the
     <version>1.1.1</version>
 </dependency>
 ```
+
+# When the parent workflow goes to end state, what happens to child workflows?
+
+Nothing special happens to child workflows, they continue execute normally.
+
