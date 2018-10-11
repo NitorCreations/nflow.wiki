@@ -45,11 +45,12 @@ Include `javax.activation` library. It seems that they are no longer part of the
 
 Nothing special happens to child workflows, they continue execute normally.
 
-
 # What is the difference between `businessId` and `externalId`?
 
-TODO
+`businessId` can be used in for grouping workflow instances that are related to the same business logic entity. It has no effect to nFlow processing and the same value can be used in any number of workflow instances.
+
+`externalId` must be unique within workflow instances of the same workflow type. It can be defined to avoid creating more than 1 instance of workflow instances of given type. If `externalId` is undefined when creating the workflow instance, nFlow will generate a random value (`UUID.randomUUID().toString()`) for it.
 
 # Is the code in end states executed?
 
-Yes
+Yes.
