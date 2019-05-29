@@ -14,4 +14,4 @@ The child workflows can also create their own child workflows. nFlow does not li
 
 nFlow Explorer supports child workflows by providing links from parent workflow to child workflows and vice versa. Archiving workflows support child workflows by only archiving workflow hierarchies that are completely in final state.
 
-For an example on how to use child workflows, see [FibonacciWorkflow.java](https://github.com/NitorCreations/nflow/blob/master/nflow-tests/src/main/java/io/nflow/tests/demo/FibonacciWorkflow.java).
+For an example on how to use child workflows, see [FibonacciWorkflow.java](https://github.com/NitorCreations/nflow/blob/master/nflow-tests/src/main/java/io/nflow/tests/demo/workflow/FibonacciWorkflow.java).
