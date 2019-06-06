@@ -16,6 +16,7 @@ Table `nflow_workflow` contains one row for each workflow instance.
 | retries | Number of retries in current state |
 | created | Time when this row was created |
 | modified | Time when this row was last modified |
+| started | Time when the processing of the first state started |
 | executor_group | Executor group |
 | root_workflow_id | The root workflow id of workflow hierarchy this child workflow is part of. Null for root workflows. |
 | parent_workflow_id | The id of the parent workflow of this child workflow. Null for root workflows. |
