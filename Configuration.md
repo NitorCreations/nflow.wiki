@@ -38,7 +38,7 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | nflow.dispatcher.executor.queue.size<br>(2 x nflow.executor.thread.count) | Workflow dispatcher queue size. |
 | nflow.dispatcher.executor.queue.wait_until_threshold<br>(nflow.dispatcher.executor.queue.size / 2) | The dispatcher will wait as long as the queue size is above this limit before dispatching more workflows to be processed. |
 | nflow.dispatcher.executor.thread.keepalive.seconds<br>(0) | The time before idle executor threads are terminated from the pool. 0 means that the threads are never terminated. |
-| nflow.autoinit<br>(true) | Controls whether workflow definitions should automatically be fetched from the database during Spring bean initialization. |
+| nflow.autoinit<br>(true) | Controls whether workflow definitions should be stored to the database when they are registered (nflow.autoinit=true) or when the dispatcher is started (nflow.autoinit=false). This setting has no effect when nflow.definition.persist=false. |
 | nflow.autostart<br>(true) | Controls whether the workflow dispatcher is automatically started when the Spring application starts up. |
 | nflow.executor.timeout.seconds<br>(900) | The time after which the executor is considered as terminated unless it updates it's active timestamp in the database. If the timeout happens, other executors in the same executor group can start recovering the workflow instances of the terminated executor. |
 | nflow.executor.keepalive.seconds<br>(60) | Interval of executor activity updates to the database. This defines the minimum value, the actual interval may be longer depending on how long it takes to dispatch the workflows for processing from the database. |
@@ -46,7 +46,7 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | nflow.db.h2.tcp.port<br>(8043) | Server port for the H2 database. |
 | nflow.db.h2.console.port<br>(8044) | Port for the H2 database console. |
 | nflow.db.idle_timeout_seconds<br>(600) | Database connection pool idle timeout. |
-| nflow.definition.persist<br>(true) | True if configured workflow definitions should be stored in database in startup. |
+| nflow.definition.persist<br>(true) | True if workflow definitions should be stored to the database when they are registered (nflow.autoinit=true) or when the dispatcher is started (nflow.autoinit=false). |
 | nflow.illegal.state.change.action<br>(log) | Action to take when executing a state change that has not been explicitly permitted for the workflow. Value can be "ignore" (do nothing), "log" (default, log a warning) or "fail" (move workflow instance to error state). |
 | nflow.unknown.workflow.type.retry.delay.minutes<br>(60) | Time to wait in minutes until trying to retry a workflow that has an unknown type. |
 | nflow.unknown.workflow.state.retry.delay.minutes<br>(60) | Time to wait in minutes until trying to retry a workflow that is in unknown state. |
