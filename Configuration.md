@@ -141,6 +141,9 @@ After creating nFlow database, override the default nFlow database properties wh
 | ------------- | ----------- |
 | nflow.db.mysql | Enables MySQL database support |
 | nflow.db.postgresql | Enables PostgreSQL database support |
+| nflow.db.mariadb | Enables MariaDB database support |
+| nflow.db.sqlserver | Enables Microsoft SQL Server database support |
+| nflow.db.db2 | Enables DB2 database support |
 | nflow.db.oracle | Enables Oracle database support (experimental) |
 
 ## <a name="database-reuse"></a>Reuse an Existing ```DataSource```
