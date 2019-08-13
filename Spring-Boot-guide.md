@@ -15,7 +15,7 @@ logging.level.root=WARN
 
 3. Add `nflow-engine` dependency to `build.gradle` dependencies:
 ```
-compile("io.nflow:nflow-engine:4.2.0")
+compile("io.nflow:nflow-engine:5.7.0")
 ```
 
 4. Import nFlow engine configuration in Spring Boot application class:
@@ -55,7 +55,7 @@ spring.jersey.application-path=/rest
 3. Add `nflow-rest-api` to `build.gradle` dependencies:
 
 ```
-compile("io.nflow:nflow-rest-api:4.2.0")
+compile("io.nflow:nflow-rest-api:5.7.0")
 ```
 
 4. Import nFlow engine configuration in Spring Boot application class
@@ -109,7 +109,7 @@ configurations {
 }
 
 // add to dependencies
-nflowExplorer group: 'com.nitorcreations', name: 'nflow-explorer', version: '1.2.5', ext: 'tar.gz'
+nflowExplorer group: 'io.nflow', name: 'nflow-explorer', version: '5.7.0', ext: 'tar.gz'
 
 task resolveNflowExplorer(type: Copy) {
   destinationDir = file("$buildDir/resources/main/static/explorer")
@@ -127,7 +127,7 @@ var Config = function () {
     {
       id: 'Full stack example',
       title: 'Full stack example API',
-      apiUrl: '/rest/nflow'
+      apiUrl: '/rest'
     }
   ];
 
