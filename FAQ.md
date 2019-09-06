@@ -54,3 +54,24 @@ Nothing special happens to child workflows, they continue execute normally.
 # Is the code in end states executed?
 
 Yes.
+
+# How to log workflow type/id/state variables?
+
+You can use [MDC](https://logback.qos.ch/manual/mdc.html) via `WorkflowLogContextListener`. 
+
+Inject this to Spring context at startup:
+```java
+@Bean
+public WorkflowExecutorListener[] listeners() {
+    return new WorkflowExecutorListener[] {new WorkflowLogContextListener("workflow")};
+}
+```
+
+Add `%X{CONTEXT_NAME}` to logging pattern:
+```xml
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>[%thread] %-5level %logger %X{workflow} - %msg%n</pattern>
+        </encoder>
+    </appender>
+```
