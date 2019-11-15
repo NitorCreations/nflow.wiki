@@ -30,6 +30,7 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | nflow.db.password<br>(_empty_) | nFlow database user password |
 | nflow.db.max_pool_size<br>(4) | Maximum size of database connection pool |
 | nflow.db.create_on_startup<br>(true) | Automatically create missing database structures (note: cannot manage nflow version updates) |
+| nflow.db.disable_batch_updates<br>(false) | Disables batch updates even if they are supported by the database thus degrading performance. Needed to be set to true especially when using Galera to make sure it notices deadlocks reliably. |
 | nflow.non_spring_workflows_filename<br>(_empty_) | Filename in classpath that contains fully qualified class name of non-Spring bean WorkflowDefinitions |
 | nflow.executor.thread.count<br>(_2 x number of CPU cores_) | Maximum amount of concurrent nFlow execution threads |
 | nflow.workflow.instance.query.max.results<br>(10000) | Maximum number of workflow instances to be returned by the workflow instance query. The maxResults parameter value provided by user will be limited to this value. |
