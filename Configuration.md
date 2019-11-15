@@ -95,7 +95,7 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 nFlow supports the following databases:
 * PostgreSQL (version 9.3.4 tested)
 * MySQL (version 5.7.10 tested)
-* MariaDB (MariaDB version 10.0 tested. If using Galera, make sure to specify `wsrep_sync_wait=7`, because the [default value 0](https://galeracluster.com/library/documentation/mysql-wsrep-options.html#wsrep-sync-wait) causes stale reads)
+* MariaDB (MariaDB version 10.0 tested. If using Galera, make sure to set `nflow.db.disable_batch_updates=true` and specify in the Galera configuration `wsrep_sync_wait=7`, because the [default value 0](https://galeracluster.com/library/documentation/mysql-wsrep-options.html#wsrep-sync-wait) causes stale reads)
 * H2 (version 1.4.178 tested)
 * Microsoft SQL Server 2017 (tested with the latest CU of the latest GA release, see https://hub.docker.com/r/microsoft/mssql-server-linux/)
 * Oracle (version 11g experimental)
