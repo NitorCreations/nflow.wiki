@@ -9,6 +9,7 @@ Workflow definitions extending `WorkflowDefinition` may choose to use default or
 | maxRetries | 17 | Maximum retry attempts. When this is exceeded, workflow instance is moved to a failure state. |
 | maxSubsequentStateExecutions | 100 | Maximum number of subsequent state executions before forcing a short transition delay. |
 | maxSubsequentStateExecutionsPerState | undefined | Same as above, but this can be used to override the value for given states. |
+| defaultPriority | 0 | Default priority for new workflow instances. Used if the priority is not set per instance. Instances with higher priority value are executed before instances with lower priority value. Priority can also be negative. |
 
 To use the default settings, your workflow definition constructor should call the super constructor like this:
 
@@ -28,5 +29,6 @@ To use custom settings, your workflow definition constructor can call the super 
         .setMaxSubsequentStateExecutions(10)
         .setMaxSubsequentStateExecutions(State.start, 20)
         .setMaxSubsequentStateExecutions(State.error, 5)
+        .setDefaultPriority((short) 10)
         .build());
     }
