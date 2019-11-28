@@ -155,7 +155,7 @@ java -jar build/libs/full-stack-0.0.1-SNAPSHOT.jar
 
 # Create an example workflow
 
-1. Copy & paste the following workflow definition to a new class file `ExampleWorkflow`
+1. Copy & paste the following workflow definition to a new class file `ExampleWorkflow`:
 
 ```java
 import org.joda.time.DateTime;
@@ -218,21 +218,29 @@ public ExampleWorkflow exampleWorkflow() {
 }
 ```
 
-3. Create a new `ExampleWorkflow` instance on application startup by using `WorkflowInstanceFactory` and `WorkflowInstanceService` in the Spring Boot application
+3. Create a new `ExampleWorkflow` instance on application startup by using `ApplicationRunner`, `WorkflowInstanceFactory` and `WorkflowInstanceService` in the Spring Boot application:
 
 ```java
-@Inject
-private WorkflowInstanceService workflowInstances;
+@Bean
+public ApplicationRunner applicationRunner() {
+  return new ExampleApplicationRunner();
+}
 
-@Inject
-private WorkflowInstanceFactory workflowInstanceFactory;
+public static class ExampleApplicationRunner implements ApplicationRunner {
 
-@PostConstruct
-public void createExampleWorkflowInstance() {
-  workflowInstances.insertWorkflowInstance(workflowInstanceFactory.newWorkflowInstanceBuilder()
-      .setType(ExampleWorkflow.TYPE)
-      .setExternalId("example")
-      .putStateVariable(ExampleWorkflow.VAR_COUNTER, 0)
-      .build());
+  @Inject
+  private WorkflowInstanceService workflowInstances;
+
+  @Inject
+  private WorkflowInstanceFactory workflowInstanceFactory;
+
+  @Override
+  public void run(ApplicationArguments args) {
+    workflowInstances.insertWorkflowInstance(workflowInstanceFactory.newWorkflowInstanceBuilder()
+        .setType(ExampleWorkflow.TYPE)
+        .setExternalId("example")
+        .putStateVariable(ExampleWorkflow.VAR_COUNTER, 0)
+        .build());
+  }
 }
 ```
