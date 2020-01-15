@@ -218,29 +218,21 @@ public ExampleWorkflow exampleWorkflow() {
 }
 ```
 
-3. Create a new `ExampleWorkflow` instance on application startup by using `ApplicationRunner`, `WorkflowInstanceFactory` and `WorkflowInstanceService` in the Spring Boot application:
+3. Create new `ExampleWorkflow` instance on application startup by using `WorkflowInstanceFactory` and `WorkflowInstanceService` in the Spring Boot application:
 
 ```java
-@Bean
-public ApplicationRunner applicationRunner() {
-  return new ExampleApplicationRunner();
-}
-
-public static class ExampleApplicationRunner implements ApplicationRunner {
-
   @Inject
   private WorkflowInstanceService workflowInstances;
 
   @Inject
   private WorkflowInstanceFactory workflowInstanceFactory;
 
-  @Override
-  public void run(ApplicationArguments args) {
+  @EventListener(ApplicationReadyEvent.class)
+  public void insertWorkflowInstance() {
     workflowInstances.insertWorkflowInstance(workflowInstanceFactory.newWorkflowInstanceBuilder()
         .setType(ExampleWorkflow.TYPE)
         .setExternalId("example")
         .putStateVariable(ExampleWorkflow.VAR_COUNTER, 0)
         .build());
   }
-}
 ```
