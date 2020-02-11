@@ -52,6 +52,7 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | nflow.unknown.workflow.type.retry.delay.minutes<br>(60) | Time to wait in minutes until trying to retry a workflow that has an unknown type. |
 | nflow.unknown.workflow.state.retry.delay.minutes<br>(60) | Time to wait in minutes until trying to retry a workflow that is in unknown state. |
 | nflow.executor.stateSaveRetryDelay.seconds<br>(60) | Retry delay after failure in new workflow instance state saving |
+| nflow.executor.stateVariableValueTooLongRetryDelay.minutes<br>(60) | Retry delay after failing to save too long state variable value to database, when not handled by the state method. |
 
 ### <a name="nflow-properties-nflow-engine-advanced"></a>nflow-engine (advanced)
 
