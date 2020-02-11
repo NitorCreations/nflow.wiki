@@ -54,7 +54,7 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | nflow.executor.stateSaveRetryDelay.seconds<br>(60) | Retry delay after failure in new workflow instance state saving |
 | nflow.executor.stateVariableValueTooLongRetryDelay.minutes<br>(60) | Retry delay after failing to save too long state variable value to database, when not handled by the state method. Added in 6.1.0. |
 | nflow.db.workflowInstanceType.cacheSize<br>(10000) | Cache size for mapping workflow instance id to workflow type. Added in 6.2.0. |
-| nflow.executor.fetchChildWorkflowIds<br>(true) | If set to false, executor will not read child workflow IDs from database when starting to process a workflow instance. Reading child workflow IDs is usually unnecessary and setting this to false will increase performance, default is true for backwards compatibility only. Child workflows can be accessed when needed with via StateExecution methods. This option will be removed in 7.0.0. |
+| nflow.executor.fetchChildWorkflowIds<br>(true) | If set to false, executor will not read child workflow IDs from database when starting to process a workflow instance. Reading child workflow IDs is usually unnecessary and setting this to false will increase performance, default is true for backwards compatibility only. Child workflows can be accessed when needed with via StateExecution methods. Added in 6.2.0, will be removed in 7.0.0. |
 
 ### <a name="nflow-properties-nflow-engine-advanced"></a>nflow-engine (advanced)
 
