@@ -12,7 +12,7 @@
 * [nFlow REST API](http://nitorcreations.github.io/nflow/rest-apidocs/current/)
 * [nFlow database schema](https://github.com/NitorCreations/nflow/wiki/Database-Schema)
 * [Workflow Hierarchies](https://github.com/NitorCreations/nflow/wiki/Workflow-Hierarchies)
-* [Archiving Workflow Instances](https://github.com/NitorCreations/nflow/wiki/Archiving-Workflow-Instances)
+* [Workflow Instance clean-up](https://github.com/NitorCreations/nflow/wiki/Workflow-Instance-clean-up)
 * [Best Practises](https://github.com/NitorCreations/nflow/wiki/Best-Practises)
 * [Workflow dispatcher](https://github.com/NitorCreations/nflow/wiki/Workflow-dispatcher)
 * [Workflow signals](https://github.com/NitorCreations/nflow/wiki/Workflow-signals)
