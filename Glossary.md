@@ -11,7 +11,7 @@
 Workflow is a collection of tasks whose execution is orchestrated in a predefined manner. Tasks can be executed automatically (by computer) or manually (by human). Credit application process is an example of a workflow: it contains tasks starting from receiving the application and ending to granting or declining the loan.
 
 ### Workflow definition
-Workflow definition represents the static structure of a workflow. This includes the order in which tasks are executed and transitions between tasks. Workflow definition is described as a Java class in nFlow.
+Workflow definition represents the static structure of a workflow. This includes the order in which tasks are executed and transitions between tasks. Workflow definition is described as a Java class in nFlow. The workflow definition can be uniquely identified by it's `type`.
 
 ### Workflow instance
 Workflow instance is a runtime instance of a workflow definition. For example, receiving credit application from a certain customer starts an instance of credit application workflow.
@@ -27,7 +27,7 @@ State is a step in a workflow, in which certain task is being executed. State ha
 Business key is defined by the creator of the workflow instance. It is not necessarily unique for each workflow instance. It may be used to link multiple workflow instances that are related to the same domain concept (e.g. account number). The business key is not used by nFlow engine.
 
 ### External ID
-External ID is a unique identifier of the workflow instance, defined by the creator of the workflow instance. External IDs must be unique within the same executor group. nFlow uses External ID for implementing idempotent retry pattern: the first received workflow instance with an External ID is valid, the following workflow instances with the same external ID are considered duplicates.
+External ID is an identifier assigned for the instance by it's creator. External IDs must be unique within the same type and executor group. nFlow uses External ID for implementing idempotent retry pattern: the first received workflow instance with a specific External ID/type/executor group combination is valid, the following workflow instances with the same External ID/type/executor group are considered duplicates.
 
 ### State method
 State method or state handler method is a method with a specific signature in a workflow definition Java class. The method contains the functionality that is executed when nFlow executes a state. The state and the corresponding method have same name: e.g state `createApplication` is handled by method `public NextAction createApplication(StateExecution e)`.
@@ -78,6 +78,8 @@ Parent workflow is a workflow instance that has one to many child workflows. Par
 ### Child workflow
 Child workflow is a workflow that has a parent workflow. Child workflow may also be a parent workflow, when it has child workflows of it's own. Child workflow has a link to its parent workflow and to the root workflow of the workflow hierarchy.
 
+## Workflow definitions provided by nFlow
+
 ### Bulk workflow
 Bulk workflow (`io.nflow.engine.workflow.curated.BulkWorkflow`) is a special case of a parent workflow. You can set the concurrency for the bulk workflow, which limits the number of child workflows that are executed at the same time. This way you can avoid exhausting all executor threads by a single bulk workflow (and it's children), so you can safely add any number of child worklfows to the bulk workflow. The bulk workflow will finish when all the child workflows are finished.
 
@@ -90,7 +92,7 @@ Maintenance workflow (`io.nflow.engine.workflow.curated.MaintenanceWorkflow`) is
 ## <a name="advanced-terms"></a>Advanced terms
 
 ### Archiving
-Workflow instance archiving is a maintenance process that moves finished workflow hierarchies that have been inactive for some time period to archive tables in the database.
+See [Workflow instance clean up](https://github.com/NitorCreations/nflow/wiki/Workflow-Instance-clean-up)
 
 ### Workflow executor listener
 Workflow executor listener is a component that can be used to implement business logic common to all workflow types outside workflow state methods, for example for locking or logging purposes. Listeners must implement the `WorkflowExecutorListener` interface. All registered executor listeners are called by nFlow before (`beforeProcessing()`) and after (`afterProcessing()` or `afterFailure()`) state processing. The `process()` methods of the registered executor listeners form a chain that calls the next listener by default, but the implementation may break the chain and skip the state method processing by not calling the `ListenerChain.next()` method. The last listener in the chain is always nFlow's `ProcessingExecutorListener` that executes the workflow state method.
