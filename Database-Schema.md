@@ -18,7 +18,7 @@ Table `nflow_workflow` contains one row for each workflow instance.
 | modified | Time when this row was last modified |
 | started | Time when the processing of the first state started |
 | executor_group | Executor group |
-| root_workflow_id | The root workflow id of workflow hierarchy this child workflow is part of. Null for root workflows. |
+| root_workflow_id | The root workflow id of workflow hierarchy this child workflow is part of. Null for root workflows. Removed in 7.0.0. |
 | parent_workflow_id | The id of the parent workflow of this child workflow. Null for root workflows. |
 | parent_action_id | The id of the action that created this child workflow. Null for root workflows. |
 | external_next_activation | Next activation time set by some external process (e.g. not the nFlow engine) |
