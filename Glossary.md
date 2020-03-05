@@ -79,7 +79,13 @@ Parent workflow is a workflow instance that has one to many child workflows. Par
 Child workflow is a workflow that has a parent workflow. Child workflow may also be a parent workflow, when it has child workflows of it's own. Child workflow has a link to its parent workflow and to the root workflow of the workflow hierarchy.
 
 ### Bulk workflow
-Bulk workflow is a special case of a parent workflow. You can set the concurrency for the bulk workflow, which limits the number of child workflows that are executed at the same time. This way you can avoid exhausting all executor threads by a single bulk workflow (and it's children), so you can safely add any number of child worklfows to the bulk workflow. The bulk workflow will finish when all the child workflows are finished.
+Bulk workflow (`io.nflow.engine.workflow.curated.BulkWorkflow`) is a special case of a parent workflow. You can set the concurrency for the bulk workflow, which limits the number of child workflows that are executed at the same time. This way you can avoid exhausting all executor threads by a single bulk workflow (and it's children), so you can safely add any number of child worklfows to the bulk workflow. The bulk workflow will finish when all the child workflows are finished.
+
+### Cron workflow
+Cron workflow (`io.nflow.engine.workflow.curated.CronWorkflow`) is an abstract base class that can be extended to implement workflows that need to wake up periodically to execute a task. The scheduling is controlled via `cron` state variable. After executing the task, the workflow automatically re-schedules itself.
+
+### Maintenance workflow
+Maintenance workflow (`io.nflow.engine.workflow.curated.MaintenanceWorkflow`) is a workflow supplied by nFlow that executes workflow instance clean-up tasks periodically. It extends `CronWorkflow` and can thus be scheduled via `cron` state variable. The configuration for the clean-up tasks is controlled via `config` state variable. An instance of the workflow can be automatically inserted at nFlow engine start-up by setting `nflow.maintenance.insertWorkflowIfMissing` configuration option to `true`. The default configuration of the clean-up can be configured via `nflow.maintenance.initial.*` configuration properties. You can also insert more maintenance workflows with different configurations, for example if you need to configure different clean-up for different workflow types.
 
 ## <a name="advanced-terms"></a>Advanced terms
 
