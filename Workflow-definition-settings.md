@@ -9,8 +9,8 @@ Workflow definitions extending `WorkflowDefinition` may choose to use default or
 | maxRetries | 17 | Maximum retry attempts. When this is exceeded, workflow instance is moved to a failure state. |
 | maxSubsequentStateExecutions | 100 | Maximum number of subsequent state executions before forcing a short transition delay. |
 | maxSubsequentStateExecutionsPerState | undefined | Same as above, but this can be used to override the value for given states. |
-| historyDeletableAfter | null | Default period after which old workflow state variables and actions can be deleted. The latest state variable values are always preserved. |
-| deleteHistoryCondition | null | A boolean supplier that defines whether or not to delete the workflow instance history after processing a state method. By default, returns true once per 100 invocations on average. |
+| historyDeletableAfter | null | Default period after which old workflow state variables and actions can be deleted. The latest state variable values are always preserved. By default for normal workflows the history is not deleted. By default for any workflow extending `CronWorkflow` the period is 45 days. |
+| deleteHistoryCondition | onAverageEveryNthExecution(100) | A boolean supplier that defines whether or not to delete the workflow instance history after processing a state method. By default, returns true once per 100 invocations on average. |
 | defaultPriority | 0 | Default priority for new workflow instances. Used if the priority is not set per instance. Instances with higher priority value are executed before instances with lower priority value. Priority can also be negative. |
 
 To use the default settings, your workflow definition constructor should call the super constructor like this:
