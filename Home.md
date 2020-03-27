@@ -17,6 +17,7 @@
 * [Workflow dispatcher](https://github.com/NitorCreations/nflow/wiki/Workflow-dispatcher)
 * [Workflow signals](https://github.com/NitorCreations/nflow/wiki/Workflow-signals)
 * [Workflow definition settings](https://github.com/NitorCreations/nflow/wiki/Workflow-definition-settings)
+* [Non-retryable states and exceptions](https://github.com/NitorCreations/nflow/wiki/Non-retryable-states-and-exceptions)
 
 ## <a name="versioning"></a>Versioning
 
