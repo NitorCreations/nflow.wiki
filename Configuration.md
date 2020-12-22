@@ -35,6 +35,8 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 | nflow.executor.thread.count<br>(_2 x number of CPU cores_) | Maximum amount of concurrent nFlow execution threads |
 | nflow.workflow.instance.query.max.results<br>(10000) | Maximum number of workflow instances to be returned by the workflow instance query. The maxResults parameter value provided by user will be limited to this value. |
 | nflow.workflow.instance.query.max.results.default<br>(100) | The maximum number of workflow instances to be returned when the user does not provide the maxResults parameter for the workflow instance query. |
+| nflow.workflow.instance.query.max.actions<br>(10000) | Maximum number of actions to be returned for workflow instance. The maxActions parameter value provided by user will be limited to this value. |
+| nflow.workflow.instance.query.max.actions.default<br>(100) | The maximum number of actions to be returned when the user does not provide the maxActions parameter. |
 | nflow.dispatcher.await.termination.seconds<br>(60) | Time to wait for dispatcher to terminate gracefully on shutdown before interrupting it. |
 | nflow.dispatcher.executor.queue.size<br>(2 x nflow.executor.thread.count) | Workflow dispatcher queue size. |
 | nflow.dispatcher.executor.queue.wait_until_threshold<br>(nflow.dispatcher.executor.queue.size / 2) | The dispatcher will wait as long as the queue size is above this limit before dispatching more workflows to be processed. |
