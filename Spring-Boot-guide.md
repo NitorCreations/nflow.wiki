@@ -1,10 +1,10 @@
-[Spring Boot](https://projects.spring.io/spring-boot/) is a popular way for creating stand-alone Spring applications. This page contains instructions for setting up nFlow on top of vanilla Spring Boot project using Gradle.
+[Spring Boot](https://projects.spring.io/spring-boot/) is a popular way for creating stand-alone Spring applications. This page contains instructions for setting up nFlow on top of vanilla Spring Boot project using Maven or Gradle.
 
 # Bare minimum example
 
 The bare minimum includes the nFlow engine only configuration for Spring Boot. The database is in-memory H2. The full working example can be found from [nFlow Github repository](https://github.com/NitorCreations/nflow/tree/master/nflow-examples/spring-boot/bare-minimum).
 
-1. Generate Spring Boot application using [Initializr](http://start.spring.io/). Use Gradle and add JDBC and H2 dependencies.
+1. Generate Spring Boot application using [Initializr](http://start.spring.io/). Choose your preferred project type (Maven/Gradle) and add JDBC API and H2 Database dependencies.
 
 2. Enable `nflow.db.h2` profile and disable verbose logging by adding the following lines to `src/main/resources/application.properties`:
 
@@ -13,20 +13,48 @@ spring.profiles.active=nflow.db.h2
 logging.level.root=WARN
 ```
 
-3. Add `nflow-engine` dependency to `build.gradle` dependencies:
+3. Add `nflow-engine` library dependency
+
+- Maven: `pom.xml`
+
 ```
-compile("io.nflow:nflow-engine:6.0.0")
+<dependency>
+  <groupId>io.nflow</groupId>
+  <artifactId>nflow-engine</artifactId>
+  <version>7.2.2</version>
+</dependency>
+```
+
+- Gradle: `build.gradle`
+
+```
+compile("io.nflow:nflow-engine:7.2.2")
 ```
 
 4. Import nFlow engine configuration in Spring Boot application class:
 
 ```java
-@Import(EngineConfiguration.class)
+...
+import org.springframework.context.annotation.Import; // add this
+import io.nflow.engine.config.EngineConfiguration;    // add this
+
+@SpringBootApplication
+@Import(EngineConfiguration.class)                    // add this
+public class DemoApplication {
+...
 ```
 
 5. [Create an example workflow](#create-an-example-workflow) that increments and outputs a counter every 10 seconds.
 
 6. Build the Spring Boot application in command line:
+
+- Maven
+
+```
+mvn install
+```
+
+- Gradle
 
 ```
 ./gradlew build
@@ -34,74 +62,69 @@ compile("io.nflow:nflow-engine:6.0.0")
 
 7. Start the Spring Boot application and observe the counter value is printed every 10 seconds on each `ExampleWorkflow` step:
 
+- Maven
+
 ```
-java -jar build/libs/bare-minimum-0.0.1-SNAPSHOT.jar
+java -jar target/demo-0.0.1-SNAPSHOT.jar
+```
+
+- Gradle
+
+```
+java -jar build/libs/demo-0.0.1-SNAPSHOT.jar
 ```
 
 # Full stack example
 
 The full stack includes the nFlow engine, REST API and Explorer user interface for Spring Boot. The database is in-memory H2. The full working example can be found from [nFlow Github repository](https://github.com/NitorCreations/nflow/tree/master/nflow-examples/spring-boot/full-stack).
 
-1. Generate Spring Boot application using [Initializr](http://start.spring.io/). Use Gradle and add web, Jersey, JDBC and H2 dependencies.
+1. Generate Spring Boot application using [Initializr](http://start.spring.io/). Choose your preferred project type (Maven/Gradle) and add Spring Web, JDBC API and H2 Database dependencies.
 
-2. Enable `nflow.db.h2` profile, disable verbose logging and define context path for Jersey resources by adding the following lines to `src/main/resources/application.properties`:
+2. Enable `nflow.db.h2` profile and disable verbose logging by adding the following lines to `src/main/resources/application.properties`:
 
 ```
 spring.profiles.active=nflow.db.h2
 logging.level.root=WARN
-spring.jersey.application-path=/rest
 ```
 
-3. Add `nflow-rest-api` to `build.gradle` dependencies:
+3. Add `nflow-rest-api-spring-web` library dependency. Note: `nflow-rest-api-jax-rs` is also available, if you're not using Spring Web.
+
+- Maven: `pom.xml`
 
 ```
-compile("io.nflow:nflow-rest-api:6.0.0")
+<dependency>
+  <groupId>io.nflow</groupId>
+  <artifactId>nflow-rest-api-spring-web</artifactId>
+  <version>7.2.2</version>
+</dependency>
+```
+
+- Gradle: `build.gradle`
+
+```
+compile("io.nflow:nflow-rest-api-spring-web:7.2.2")
 ```
 
 4. Import nFlow engine configuration in Spring Boot application class
 
 ```java
-@Import(RestConfiguration.class)
+import org.springframework.context.annotation.Import; // add this
+import io.nflow.rest.config.RestConfiguration;        // add this
+
+@SpringBootApplication
+@Import(RestConfiguration.class)                      // add this
+public class DemoApplication {
 ```
 
 5. [Create an example workflow](#create-an-example-workflow) that increments and outputs a counter every 10 seconds.
 
-6. nFlow uses internally two Jackson `ObjectMapper`s. Spring Boot needs to know the preferred `ObjectMapper` although Spring Boot is not used in this example for any JSON serialization. Just make one of the `ObjectMapper`s primary so that Spring Boot is happy.
+6. Download and package nFlow Explorer static resources inside Spring Boot uberjar.
 
-```java
-@Bean
-@Primary
-public ObjectMapper springWebObjectMapper(@NFlow ObjectMapper nflowObjectMapper) {
-  return nflowObjectMapper;
-}
-```
-
-7. nFlow REST API is JAX-RS compatible module, so setup [Jersey](https://jersey.github.io/) and register nFlow REST endpoints. Note: Jersey package scanning does not work for Spring Boot custom uberjar packaging, so resources need to be registered explicitly.
-
-```java
-@Bean
-public JerseyResourceConfig jerseyResourceConfig() {
-  return new JerseyResourceConfig();
-}
-
-private static class JerseyResourceConfig extends ResourceConfig {
-  public JerseyResourceConfig() {
-    register(ArchiveResource.class);
-    register(WorkflowDefinitionResource.class);
-    register(WorkflowExecutorResource.class);
-    register(WorkflowInstanceResource.class);
-    register(StatisticsResource.class);
-    register(DateTimeParamConverterProvider.class);
-    register(JacksonFeature.class);
-  }
-}
-```
-
-8. Download and package nFlow Explorer static resources inside Spring Boot uberjar by adding the following configuration to `build.gradle`:
+- Gradle: `build.gradle`
 
 ```
 plugins {
-  id 'de.undercouch.download' version '4.0.2'
+  id 'de.undercouch.download' version '4.1.1'
 }
 
 configurations {
@@ -109,7 +132,7 @@ configurations {
 }
 
 // add to dependencies
-nflowExplorer group: 'io.nflow', name: 'nflow-explorer', version: '6.0.0', ext: 'tar.gz'
+nflowExplorer group: 'io.nflow', name: 'nflow-explorer', version: '7.2.2', ext: 'tar.gz'
 
 task resolveNflowExplorer(type: Copy) {
   destinationDir = file("$buildDir/resources/main/static/explorer")
@@ -117,20 +140,52 @@ task resolveNflowExplorer(type: Copy) {
 }
 
 processResources.dependsOn resolveNflowExplorer
-``` 
+```
 
-9. In addition to static resources, nFlow Explorer needs to know the address and configuration of the nFlow REST API. Add nFlow Explorer configuration by creating a file `src/main/resources/static/explorer/config.js`.
+- Maven: `pom.xml`
+
+```
+<build>
+  <plugins>
+    <plugin>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-maven-plugin</artifactId>
+    </plugin>
+    <plugin>
+      <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-dependency-plugin</artifactId>
+      <executions>
+        <execution>
+          <id>unpack</id>
+          <phase>generate-resources</phase>
+          <goals>
+            <goal>unpack</goal>
+          </goals>
+          <configuration>
+            <artifactItems>
+              <artifactItem>
+                <groupId>io.nflow</groupId>
+                <artifactId>nflow-explorer</artifactId>
+                <version>7.2.2</version>
+                <type>tar.gz</type>
+                <overWrite>true</overWrite>
+                <outputDirectory>${project.build.outputDirectory}/static/explorer</outputDirectory>
+              </artifactItem>
+            </artifactItems>
+          </configuration>
+        </execution>
+      </executions>
+    </plugin>
+  </plugins>
+</build>
+```
+
+7. In addition to static resources, nFlow Explorer needs to know the address and configuration of the nFlow REST API. Add nFlow Explorer configuration by creating a file `src/main/resources/static/explorer/config.js`. For more configuration options see default [`config.js`](https://github.com/NitorCreations/nflow/blob/master/nflow-explorer/src/config.js).
 
 ```
 var Config = function () {
-  this.nflowEndpoints = [
-    {
-      id: 'Full stack example',
-      title: 'Full stack example API',
-      apiUrl: '/rest'
-    }
-  ];
-
+  this.nflowUrl = 'http://localhost:8080/nflow/api';
+  this.nflowApiDocs = 'http://localhost:8080/nflow/ui/doc/';
   this.radiator = {
     // poll period in seconds
     pollPeriod: 15,
@@ -141,16 +196,32 @@ var Config = function () {
 
 ```
 
-10. Build the Spring Boot application in command line
+8. Build the Spring Boot application in command line
+
+- Maven
+
+```
+mvn install
+```
+
+- Gradle
 
 ```
 ./gradlew build
 ```
 
-11. Start the Spring Boot application and observe the counter value is printed every 10 seconds on each `ExampleWorkflow` step. You can also open up [local nFlow Explorer user interface](http://localhost:8080/explorer/index.html).
+9. Start the Spring Boot application and observe the counter value is printed every 10 seconds on each `ExampleWorkflow` step. You can also open up [local nFlow Explorer user interface](http://localhost:8080/explorer/index.html).
+
+- Maven
 
 ```
-java -jar build/libs/full-stack-0.0.1-SNAPSHOT.jar
+java -jar target/demo-0.0.1-SNAPSHOT.jar
+```
+
+- Gradle
+
+```
+java -jar build/libs/demo-0.0.1-SNAPSHOT.jar
 ```
 
 # Create an example workflow
@@ -221,6 +292,13 @@ public ExampleWorkflow exampleWorkflow() {
 3. Create new `ExampleWorkflow` instance on application startup by using `WorkflowInstanceFactory` and `WorkflowInstanceService` in the Spring Boot application:
 
 ```java
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.event.EventListener;
+
+import io.nflow.engine.service.WorkflowInstanceService;
+import io.nflow.engine.workflow.instance.WorkflowInstanceFactory;
+...
   @Inject
   private WorkflowInstanceService workflowInstances;
 
