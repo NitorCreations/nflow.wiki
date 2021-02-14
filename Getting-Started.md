@@ -146,7 +146,7 @@ Each start and normal state handler method must return a valid `NextAction` valu
 ### <a name="stateexecution-interface"></a>StateExecution -interface
 
 `StateExecution` is the access point for all the workflow instance-specific information in state handler methods.
-* **businessKey:** optional business identifier (e.g. application id) for the workflow instance (read-only)
+* **businessKey:** optional business identifier (e.g. application specific id) for the workflow instance
 * **variables:** business process variables
 
 ### <a name="state-variables"></a>State Variables
