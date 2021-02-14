@@ -68,6 +68,7 @@ A workflow can be composed of human tasks (e.g. accept application), technical t
 `CreditApplicationWorkflow` begins by extending [`WorkflowDefinition`](https://github.com/NitorCreations/nflow/blob/master/nflow-engine/src/main/java/io/nflow/engine/workflow/WorkflowDefinition.java) which is the base class for all workflow implementations in nFlow. The state space of the workflow is enumerated after the class declaration. In this example, the states are also given a type and documentation. The following state types are supported (`WorkflowStateType`-enumeration):
  * **start:** Initial state of a workflow that is executed and retried automatically by nFlow. The workflow processing continues to the next state based on business logic implemented in the state method.
  * **normal:** A state of a workflow that is executed and retried automatically by nFlow. The workflow processing continues to the next state based on business logic implemented in the state method.
+ * **wait:** A state for waiting something outside this instance to happen, including (but not limited to) child workflow instances to go to end state.
  * **manual:** A state that requires external action, usually a human task. nFlow executes the state method (if it exists) and then waits for the state to be update externally.
  * **end:** A final state of a workflow, failed or successful. nFlow executes the state method (if it exists) and then stops processing the workflow.
 
