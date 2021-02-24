@@ -75,3 +75,9 @@ Add `%X{CONTEXT_NAME}` to logging pattern:
         </encoder>
     </appender>
 ```
+
+# Can the amount of items archived per batch be controlled or throttled?
+
+Not currently. Archiving is meant to help performance and generally it's desirable that it's quick. 
+
+However, for example, Galera Cluster has a limit for the number of rows per writeset, which might be exceeded and thus preventing archiving from running successfully. You can use work-arounds for this, for example, tuning `wsrep_max_ws_rows` and/or implementing a custom workflow that deletes old workflow data (actions, states) to keep the row counts manageable. Another option is to forgo the built-in archiving and implement a custom one (if archiving is needed).
