@@ -41,21 +41,21 @@ Include `javax.activation` library. It seems that they are no longer part of the
 </dependency>
 ```
 
-# When the parent workflow goes to end state, what happens to child workflows?
+## When the parent workflow goes to end state, what happens to child workflows?
 
 Nothing special happens to child workflows, they continue execute normally.
 
-# What is the difference between `businessId` and `externalId`?
+## What is the difference between `businessId` and `externalId`?
 
 `businessId` can be used in for grouping workflow instances that are related to the same business logic entity. It has no effect to nFlow processing and the same value can be used in any number of workflow instances.
 
 `externalId` must be unique within workflow instances of the same workflow type. It can be defined to avoid creating more than 1 instance of workflow instances of given type. If `externalId` is undefined when creating the workflow instance, nFlow will generate a random value (`UUID.randomUUID().toString()`) for it.
 
-# Is the code in end states executed?
+## Is the code in end states executed?
 
 Yes.
 
-# How to log workflow type/id/state variables?
+## How to log workflow type/id/state variables?
 
 You can use [MDC](https://logback.qos.ch/manual/mdc.html) via `WorkflowLogContextListener`. 
 
@@ -76,8 +76,15 @@ Add `%X{CONTEXT_NAME}` to logging pattern:
     </appender>
 ```
 
-# Can the amount of items archived per batch be controlled or throttled?
+## Can the amount of workflow actions and state variables archived per batch be controlled?
 
-Not currently. Archiving is meant to help performance and generally it's desirable that it's quick. 
+Background: MariaDB Galera Cluster has a [limit for rows per writeset](https://mariadb.com/kb/en/mariadb-galera-cluster-known-limitations/). This limit may be exceeded during the archive process when the archived workflows have a lot of actions or state variables. When the limit is exceeded, archiving fails.
 
-However, for example, Galera Cluster has a limit for the number of rows per writeset, which might be exceeded and thus preventing archiving from running successfully. You can use work-arounds for this, for example, tuning `wsrep_max_ws_rows` and/or implementing a custom workflow that deletes old workflow data (actions, states) to keep the row counts manageable. Another option is to forgo the built-in archiving and implement a custom one (if archiving is needed).
+Answer: Not currently. You can try to mitigate the problem using one or more of these methods:
+* Tune `wsrep_max_ws_rows` setting
+* Use `MaintenanceConfiguration.ConfigurationItem.batchSize` to control the number of workflow instances archived per batch
+* Configure you workflow history clean-up (`WorkflowSettings.historyDeleteableAfter`) to delete old actions and state variables more aggressively
+* Implement a custom workflow that deletes old actions and state variables before archiving as you wish
+* Disable the archiving provided by MaintenanceWorkflow altogether (you may still use the deleting part)
+* Implement a custom archiving process
+
