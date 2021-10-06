@@ -84,6 +84,126 @@ In Spring Boot -application you can just copy & paste the default [`config.js`](
   </tr>
   <tr>
     <td>
+      <code>radiator</code>
+    </td>
+    <td>
+      Configuration for polling nFlow REST API for updates. <code>pollPeriod</code> controls how often data is polled (in seconds). <code>maxHistorySize</code> controls how many historical statistics data points are saved in browser memory (used for drawing radiator graphs).
+    </td>
+    <td>
+     X
+    </td>
+    <td>
+<pre>{
+  pollPeriod: 15,
+  maxHistorySize: 10000
+}</pre>
+  </tr>
+  <tr>
+    <td>
+      <code>customInstanceContent</code>
+    </td>
+    <td>
+Generate custom content for workflow instance details page (between workflow instance properties table and state transition graph). Optional function that returns either a string or a Promise that resolves to a string. The string is added to the page DOM.
+    </td>
+    <td>
+    </td>
+    <td>
+To create links to external, which contain additional data about the workflow. Example:<pre>function(definition, workflow, parentWorkflow, childWorkflows) {
+  return '&lt;a href="https://cms.service.com/content/' + workflow.businessKey + '"&gt;Open CMS&lt;/a&gt;'
+}</pre>
+Fetch additional data from external systems and display it in the in nFlow Explorer UI. Example:
+<pre>function(definition, workflow, parentWorkflow, childWorkflows) {
+  return fetch('https://api.service.com/content/' + workflow.businessKey)
+    .then(result => {
+      return result.json()
+        .then(data => data.contentTitle)
+    })
+}</pre>
+  </tr>
+  <tr>
+    <td>
+      <code>customDefinitionContent</code>
+    </td>
+    <td>
+Generate custom content for workflow definition details page. Optional function that returns either a string or a Promise
+that resolves to a string. The string is added to the page DOM. See <code>customInstanceContent</code> for usage pattern examples, though note that the method signature differs.
+    </td>
+    <td>
+    </td>
+    <td>
+<pre>function(definition) {
+  return 'mycontent';
+};</pre>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>htmlTitle</code>
+    </td>
+    <td>
+Replaces HTML page title by given string. 
+    </td>
+    <td>
+    </td>
+    <td>
+<code>My Explorer title in browser</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>nflowLogoFile</code>
+    </td>
+    <td>
+Replaces nFlow logo in header by image in given location (URL or relative path)
+    </td>
+    <td>
+    </td>
+    <td>
+<code>/nflow/imagepath/mylogo.png</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>hideFooter</code>
+    </td>
+    <td>
+When true, hides the sticky footer with copyright.
+    </td>
+    <td>
+    </td>
+    <td>
+<code>true</code
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>searchResultColumns</code>
+    </td>
+    <td>
+Customizes columns shown in workflow instance search. The configuration in example shows workflow id and type (which are always first columns by default) followed by business key, state variable "cron" and next activation. The default column configuration and column names are listed <a href="https://github.com/NitorCreations/nflow/blob/master/nflow-explorer/src/app/search/searchResult.js#L28">here</a>. As in example, you can refer to values in workflow instance state variables by prefixing the variable name by <code>stateVariables.</code>.
+    </td>
+    <td>
+    </td>
+    <td>
+<pre>[
+  {
+    field: 'businessKey',
+    label: 'Business key'
+  },
+  {
+    field: 'stateVariables.cron',
+    label: 'CRON'
+  },
+  {
+    field: 'nextActivation',
+    label: 'Next activation',
+    type: 'timestamp'
+  }
+]</pre>
+    </td>
+  </tr>
+  <tr>
+    <td>
       <code>adal</code>
     </td>
     <td>
