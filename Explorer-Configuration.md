@@ -10,7 +10,69 @@ In Spring Boot -application you can just copy & paste the default [`config.js`](
 
 ## Configuration options (`config.js`)
 
-TODO
+<table>
+  <tr>
+    <th>Property name</th>
+    <th>Description</th>
+    <th>Example value</th>
+  </tr>
+  <tr>
+    <td>
+      <code>nflowUrl</code>
+    </td>
+    <td>
+      nFlow REST API endpoint. Applicable if you have only one nFlow REST API. <b>Deprecated</b>, prefer using <code>nflowEndpoints</code> instead.
+    </td>
+    <td>
+      <code>http://localhost:7500/nflow/api</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>nflowApiDocs</code>
+    </td>
+    <td>
+      nFlow Swagger UI endpoint. Applicable if you have only one nFlow REST API. <b>Deprecated</b>, prefer using <code>nflowEndpoints</code> instead.
+    </td>
+    <td>
+      <code>http://localhost:7500/nflow/ui/doc/</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>withCredentials</code>
+    </td>
+    <td>When true (defaults to false), the credentials used for loading nFlow Explorer are used for nFlow REST API calls. Applicable if you have only one nFlow REST API. <b>Deprecated</b>, prefer using <code>nflowEndpoints</code> instead.
+    </td>
+    <td>
+      <code>true</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>nflowEndpoints</code>-array
+    </td>
+    <td>
+      The preferred way of definition nFlow REST API endpoints. Each endpoint is assigned <code>apiUrl</code> (see <code>nflowUrl</code>), <code>docUrl</code> (see <code>nflowApiDocs</code>), <code>withCredentials</code>(), <code>id</code> (any unique string) and `title` (human readable label for nFlow deployment behind the <code>apiUrl</code>). If there's more than 1 elements in the array, an endpoint selection-box is shown in the Explorer top navigation bar.
+    </td>
+    <td>
+<pre>[
+  {
+    id: 'localhost',
+    title: 'local nflow instance',
+    apiUrl: 'http://localhost:7500/nflow/api',
+    docUrl: 'http://localhost:7500/nflow/ui/doc/'
+  },
+  {
+    id: 'nbank',
+    title: 'nBank at nflow.io',
+    apiUrl: 'https://bank.nflow.io/nflow/api',
+    docUrl: 'https://bank.nflow.io/nflow/ui/doc/'
+  },
+]</pre>
+    </td>
+  </tr>
+</table>
 
 ## Environment specific configuration
 
@@ -18,6 +80,7 @@ If your nFlow Explorer configuration contains environment (e.g. development, tes
 
 If you're embedding nFlow as a library in your application as described earlier, you can threat `config.js` as a template that is read and modified by a Java Servlet with environment specific properties. The code examples below enable configuring environment specific Azure AD client IDs, but the same approach works for any other properties as well.
 
+*YourConfiguration.java*
 ```
 @Bean
 public ServletRegistrationBean<NflowExplorerConfigServlet> nflowExplorerConfig() {
@@ -48,4 +111,33 @@ public static class NflowExplorerConfigServlet extends HttpServlet {
     IOUtils.write(config, response.getOutputStream(), response.getCharacterEncoding());
   }
 }
+```
+
+*config.js*
+```
+var Config = function () {
+  this.nflowEndpoints = [
+    {
+      id: 'yourApi',
+      title: 'Your API',
+      apiUrl: '/rest'
+    }
+  ];
+
+  this.adal = {
+    requireADLogin: REQUIRE-AAD-LOGIN,
+    instance: 'https://login.microsoftonline.com/',
+    tenant: 'a123abca-1ab2-1234-1ab0-1abc13abc323',
+    clientId: 'AAD-CLIENT-ID',
+      popUp: false,
+      anonymousEndpoints: ['html']
+  };
+
+  this.radiator = {
+    // poll period in seconds
+    pollPeriod: 15,
+    // max number of items to keep in memory
+    maxHistorySize: 10000
+  };
+};
 ```
