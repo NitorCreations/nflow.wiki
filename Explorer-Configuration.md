@@ -14,6 +14,7 @@ In Spring Boot -application you can just copy & paste the default [`config.js`](
   <tr>
     <th>Property name</th>
     <th>Description</th>
+    <th>Required</th>
     <th>Example value</th>
   </tr>
   <tr>
@@ -21,7 +22,9 @@ In Spring Boot -application you can just copy & paste the default [`config.js`](
       <code>nflowUrl</code>
     </td>
     <td>
-      nFlow REST API endpoint. Applicable if you have only one nFlow REST API. <b>Deprecated</b>, prefer using <code>nflowEndpoints</code> instead.
+      nFlow REST API endpoint. Applicable if you have only one nFlow REST API. <b>Deprecated</b>, prefer using <code>nflowEndpoints</code> instead.<br/><b>Hint:</b> Use relative path (e.g. <code>/rest/nflow</code>) instead of absolute path (e.g. <code>https://server.com/rest/nflow</code>) for environment agnostic path, if nFlow Explorer and REST API are deployed in the same application.
+    </td>
+    <td>
     </td>
     <td>
       <code>http://localhost:7500/nflow/api</code>
@@ -35,6 +38,8 @@ In Spring Boot -application you can just copy & paste the default [`config.js`](
       nFlow Swagger UI endpoint. Applicable if you have only one nFlow REST API. <b>Deprecated</b>, prefer using <code>nflowEndpoints</code> instead.
     </td>
     <td>
+    </td>
+    <td>
       <code>http://localhost:7500/nflow/ui/doc/</code>
     </td>
   </tr>
@@ -45,6 +50,8 @@ In Spring Boot -application you can just copy & paste the default [`config.js`](
     <td>When true (defaults to false), the credentials used for loading nFlow Explorer are used for nFlow REST API calls. Applicable if you have only one nFlow REST API. <b>Deprecated</b>, prefer using <code>nflowEndpoints</code> instead.
     </td>
     <td>
+    </td>
+    <td>
       <code>true</code>
     </td>
   </tr>
@@ -53,7 +60,10 @@ In Spring Boot -application you can just copy & paste the default [`config.js`](
       <code>nflowEndpoints</code>-array
     </td>
     <td>
-      The preferred way of definition nFlow REST API endpoints. Each endpoint is assigned <code>apiUrl</code> (see <code>nflowUrl</code>), <code>docUrl</code> (see <code>nflowApiDocs</code>), <code>withCredentials</code>(), <code>id</code> (any unique string) and `title` (human readable label for nFlow deployment behind the <code>apiUrl</code>). If there's more than 1 elements in the array, an endpoint selection-box is shown in the Explorer top navigation bar.
+      The preferred way of definition nFlow REST API endpoints. Each endpoint is assigned <code>apiUrl</code> (see <code>nflowUrl</code>), <code>docUrl</code> (see <code>nflowApiDocs</code>), <code>withCredentials</code>, <code>id</code> (any unique string) and <code>title</code> (human readable label for nFlow deployment behind the <code>apiUrl</code>). If there's more than 1 elements in the array, an endpoint selection-box is shown in the Explorer top navigation bar.
+    </td>
+    <td>
+      X
     </td>
     <td>
 <pre>[
@@ -70,6 +80,26 @@ In Spring Boot -application you can just copy & paste the default [`config.js`](
     docUrl: 'https://bank.nflow.io/nflow/ui/doc/'
   },
 ]</pre>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>adal</code>
+    </td>
+    <td>
+      Configuration for Azure AD authentication. See <a href="https://github.com/AzureAD/azure-activedirectory-library-for-js">azure-activedirectory-library-for-js</a>-repository for more details. Note that you also need to equip your nFlow REST API endpoints with Azure AD authentication filter. The properties are documented <a href="https://github.com/AzureAD/azure-activedirectory-library-for-js/wiki/Config-authentication-context#configurable-options">here</a>)
+    </td>
+    <td>
+    </td>
+    <td>
+<pre>{
+  requireADLogin: false,
+  instance: 'https://login.microsoftonline.com/',
+  tenant: 'Enter_your_tenant_name_here_e.g._contoso.onmicrosoft.com',
+  clientId: 'Enter_your_client_ID_here_e.g._e9a5a8b6-8af7-4719-9821-0deef255f68e',
+  popUp: false
+}
+</pre>
     </td>
   </tr>
 </table>
