@@ -1,4 +1,11 @@
-## Deployment guidelines
+# Table of Contents
+
+* [Deployment guidelines](#deployment-guidelines)
+* [Configuration options (`config.js`)](#configuration-options)
+* [Environment specific configuration](#environment-specific-configuration)
+* [Setting return URL](#setting-return-url)
+
+# <a name="deployment-guidelines"></a>Deployment guidelines
 
 nFlow Explorer is a single page web application, so it can be deployed to any web server.
 
@@ -8,7 +15,7 @@ Regardless of where the library is deployed, you need override some properties i
 
 In Spring Boot -application you can just copy & paste the default [`config.js`](https://github.com/NitorCreations/nflow/blob/master/nflow-explorer/src/config.js) to `src/main/resources/static/explorer/config.js` file under your application, and make your custom configuration there. This file will override the default `config.js` that is unpacked from the library dependency.
 
-## Configuration options (`config.js`)
+# <a name="configuration-options"></a>Configuration options (`config.js`)
 
 <table>
   <tr>
@@ -224,7 +231,7 @@ Customizes columns shown in workflow instance search. The configuration in examp
   </tr>
 </table>
 
-## Environment specific configuration
+# <a name="environment-specific-configuration"></a>Environment specific configuration
 
 If your nFlow Explorer configuration contains environment (e.g. development, test, production) specific values, you need a different `config.js` file for each environment. The method for achieving this depends on your environment.
 
@@ -291,3 +298,11 @@ var Config = function () {
   };
 };
 ```
+
+# <a name="setting-return-url"></a>Setting return URL
+
+Explorer supports setting return URL back to your web application by default. This is useful, if you e.g. know in your application which workflow is processing your business object and want provide a link from your UI to Explorer and back. The return link is shown in the uppermost right corner of Explorer.
+
+Query parameter `returnUrlLabel` controls the label shown in the return link and `returnUrl` the actual return URL. Working example:
+
+https://bank.nflow.io/nflow/ui/explorer/index.html?returnUrlLabel=Return%20to%20application%20X&returnUrl=https://www.yoursite.com#!/workflow/1
