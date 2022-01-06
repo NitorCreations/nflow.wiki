@@ -19,11 +19,11 @@ Workflow instance is a runtime instance of a workflow definition. For example, r
 
 ### State
 State is a step in a workflow, in which certain task is being executed. State has a type that determines how nFlow will handle it. The state types are:
-* **start:** New workflow instance can be started from this state.
-* **manual:** Human action is required for moving to next state.
-* **normal:** State can be executed automatically according to state method definition.
-* **wait:** State for waiting something outside this instance to happen, including (but not limited to) child workflow instances to go to end state. When a child workflow finishes and parent is in wait state, parent is automatically woken up.
-* **end:** State in which workflow instance can be considered finished.
+* **start:** The initial state of a new workflow instance must me a start state. Workflow definition can have multiple start states, but nFlow processing will start by executing the one defined for the instance.
+* **manual:** Manual action is required for moving to the next state. This means a call to nFlow REST or Java API to change the workflow instance state, triggered by some action outside this workflow. Manual states may have a state method that is executed when the state is entered, but it is not mandatory. After that, the workflow instance will not be processed by nFlow engine until the state is changed.
+* **normal:** State can be executed by nFlow engine automatically according to the state method definition.
+* **wait:** State for waiting something outside this instance to happen, including (but not limited to) child workflow instances to go to end state. When a child workflow finishes and parent is in a wait state, parent is automatically woken up by nFlow engine.
+* **end:** State in which workflow instance can be considered finished. End states may have a state method that is executed when the state is entered, but it is not mandatory. Workflow instances in end state are eligible for nFlow maintenance (archiving and deleting) according to the maintenance settings.
 
 ### Business key
 Business key is defined by the creator of the workflow instance. It is not necessarily unique for each workflow instance. It may be used to link multiple workflow instances that are related to the same domain concept (e.g. account number). The business key is not used by nFlow engine.
