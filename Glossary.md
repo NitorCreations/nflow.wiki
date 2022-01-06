@@ -22,6 +22,7 @@ State is a step in a workflow, in which certain task is being executed. State ha
 * **start:** New workflow instance can be started from this state.
 * **manual:** Human action is required for moving to next state.
 * **normal:** State can be executed automatically according to state method definition.
+* **wait:** State for waiting something outside this instance to happen, including (but not limited to) child workflow instances to go to end state. When a child workflow finishes and parent is in wait state, parent is automatically woken up.
 * **end:** State in which workflow instance can be considered finished.
 
 ### Business key
