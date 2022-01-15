@@ -90,6 +90,8 @@ Answer: Not currently. You can try to mitigate the problem using one or more of 
 
 ## How to move a workflow instance from a manual state to some other state e.g. after the manual processing has been done?
 
+Changing the state of a specific workflow instance outside the workflow itself can be done by updating the workflow instance using Java or REST API.
+
 Using Java API `WorkflowInstanceService.updateWorkflowInstance`:
 
 ```java
