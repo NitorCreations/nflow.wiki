@@ -88,3 +88,14 @@ Answer: Not currently. You can try to mitigate the problem using one or more of 
 * Disable the archiving provided by MaintenanceWorkflow altogether (you may still use the deleting part)
 * Implement a custom archiving process
 
+## How to move a workflow instance from a manual state to some other state e.g. after the manual processing has been done?
+
+Using Java API `WorkflowInstanceService.updateWorkflowInstance`:
+
+```java
+WorkflowInstance instance = workflowInstanceFactory.newWorkflowInstanceBuilder().setId(workflowInstanceId).setNextActivation(now).setState(nextState).setStateText(description).build();
+WorkflowInstanceAction action = new WorkflowInstanceAction.Builder(instance).setType(WorkflowActionType.externalChange).setStateText(description).setExecutionEnd(now).build();
+boolean updated = workflowInstanceService.updateWorkflowInstance(instance, action);
+```
+
+Using REST API `PUT /v1/workflow-instance/id/{workflowInstanceId}`: See Swagger UI or example code in `nflow-tests` for details.
