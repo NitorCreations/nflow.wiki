@@ -210,7 +210,7 @@ mvn install
 ./gradlew build
 ```
 
-9. Start the Spring Boot application and observe the counter value is printed every 10 seconds on each `ExampleWorkflow` step. You can also open up [local nFlow Explorer user interface](http://localhost:8080/explorer/index.html).
+9. Start the Spring Boot application and observe the counter value is printed every 10 seconds on each `ExampleWorkflow` step. You can also open up [local nFlow Explorer user interface](http://localhost:8080/nflow/ui/explorer/).
 
 - Maven
 
