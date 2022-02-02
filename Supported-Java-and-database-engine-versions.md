@@ -15,25 +15,25 @@
 ### Covered by CI
 
 * PostgreSQL
-  * 14 (CI tested)
-  * 10 (CI tested)
+  * 14 (tested with Java 17)
+  * 10 (tested with Java 11)
   * Other versions >= 10 should work too
 * MariaDB
-  * 10.7 (CI tested)
-  * 10.2 (CI tested)
+  * 10.7 (tested with Java 17)
+  * 10.2 (tested with Java 11)
   * Other versions >= 10.2 should work too
 * MySQL
-  * 8.0 (CI tested)
-  * 5.7 (CI tested)
+  * 8.0 (tested with Java 17)
+  * 5.7 (tested with Java 11)
   * Other versions >= 5.7 should work too
+* Microsoft SQL Server
+  * 2019-latest (tested with Java 17)
+  * 2017-latest (tested with Java 11)
 * H2
+  * 2.1 or newer (tested with Java 17 and 11)
   * For integration testing only
 
 ### Not covered by CI (best effort support)
 
-* SQL Server
-  * CI tests temporarily disabled
 * Oracle
-  * No CI tests available
-* Galera
-  * Possible to get working via configuration, no CI tests available
+* Galera (possible to get it working, requires some configuration)
