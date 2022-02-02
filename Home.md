@@ -25,7 +25,8 @@
 
 nFlow uses [Semantic Versioning Specification (SemVer)](http://semver.org/).
 
-<a href="https://github.com/NitorCreations/nflow/blob/master/CHANGELOG.md">CHANGELOG.md</a> contains the version history.
+* <a href="https://github.com/NitorCreations/nflow/blob/master/CHANGELOG.md">Version history</a>
+* [Supported Java and database engine versions](https://github.com/NitorCreations/nflow/wiki/Supported-Java-and-database-engine-versions)
 
 ## <a name="mailing-list"></a>Mailing list
 
