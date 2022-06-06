@@ -1,6 +1,6 @@
 ## Checklist
 
-1. [nflow-explorer-ng](https://github.com/NitorCreations/nflow/tree/master/nflow-explorer-ng) is deployed the same was as [nflow-explorer](https://github.com/NitorCreations/nflow/tree/master/nflow-explorer), so you need to change the dependency name from `nflow-explorer` to `nflow-explorer-ng` and use nFlow version 8.x.x or higher. Note that at least the first version(s) of `nflow-explorer-ng` work with nFlow 7.4.0 API, if you cannot migrate the backend to nFlow 8.x.x for some reason.
+1. [nflow-explorer-ng](https://github.com/NitorCreations/nflow/tree/master/nflow-explorer-ng) is deployed the same way as [nflow-explorer](https://github.com/NitorCreations/nflow/tree/master/nflow-explorer), so you need to change the dependency name from `nflow-explorer` to `nflow-explorer-ng` and use nFlow version 8.x.x or higher. Note that at least the first version(s) of `nflow-explorer-ng` work with nFlow 7.4.0 API, if you cannot migrate the backend to nFlow 8.x.x for some reason.
 
 2. Check that your nFlow Explorer `config.js` is compatible with the configuration options in nflow-explorer-ng [`config.js`](https://github.com/NitorCreations/nflow/blob/master/nflow-explorer-ng/public/config.js). The overall Explorer configuration options are documented [here](https://github.com/NitorCreations/nflow/wiki/Explorer-Configuration). Backwards incompatible changes are listed the in the  following table.
 
