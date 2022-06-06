@@ -1,1 +1,52 @@
-TODO
+
+
+1. [nflow-explorer-ng](https://github.com/NitorCreations/nflow/tree/master/nflow-explorer-ng) is deployed the same was as [nflow-explorer](https://github.com/NitorCreations/nflow/tree/master/nflow-explorer), so you need to change the dependency name from `nflow-explorer` to `nflow-explorer-ng` and use nFlow version 8.x.x or higher. Note that at least the first version(s) of `nflow-explorer-ng` work with nFlow 7.4.0 API, if you cannot migrate the backend to nFlow 8.x.x for some reason.
+
+2. Check that your nFlow Explorer `config.js` is compatible with the configuration options in nflow-explorer-ng [`config.js`](https://github.com/NitorCreations/nflow/blob/master/nflow-explorer-ng/public/config.js). The overall Explorer configuration options are documented [here](https://github.com/NitorCreations/nflow/wiki/Explorer-Configuration). Backwards incompatible changes are listed the in the  following table.
+
+<table>
+  <tr>
+    <th>nflow-explorer</th>
+    <th>nflow-explorer-ng</th>
+  </tr>
+  <tr>
+    <td>
+      <code>nflowUrl</code>, <code>nflowApiDocs</code> and <code>withCredentials<code> define nFlow REST API location, and if browser credentials (if any) are sent to the API services
+    </td>
+    <td>
+      <code>nflowEndpoints</code> array defines nFlow REST API location, even if you have only one API, and credentials are sent to API services by default
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>adal</code> property defines you Azure AD authentication options
+    </td>
+    <td>
+      Azure AD authentication is not supported. Open Github issue if you need it.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>radiator</code> property defines how often Explorer polls for updates from the API (e.g. workflow instance refresh, radiator), and how many polled objects are held in browser memory
+    </td>
+    <td>
+      <code>refreshSeconds</code> property defines how often Explorer polls for updates from the API (e.g workflow instance refresh), only the most recent polled object is held in browser memory so `radiator.maxHistorySize` is removed
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>queryArchive</code> property defines if the workflow instances are queried also from archive tables
+    </td>
+    <td>
+      <code>queryArchive</code> is not supported, but will be implemented in future.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>searchResultColumns</code> property defines which columns are rendered in workflow instance search result table, and you can add workflow instance state variables as columns
+    </td>
+    <td>
+      All columns in workflow instance search result table are, but most of them hidden by default. If user makes them visible, the setting is persisted in browser `localstorage`. If you define a (by default) hidden column in `searchResultColumns`, it will become visible by default. Additionally, you can add workflow instance state variables as columns.
+    </td>
+  </tr>
+</table>
