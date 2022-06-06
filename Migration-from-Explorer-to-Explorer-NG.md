@@ -11,7 +11,7 @@
   </tr>
   <tr>
     <td>
-      <code>nflowUrl</code>, <code>nflowApiDocs</code> and <code>withCredentials<code> define nFlow REST API location, and if browser credentials (if any) are sent to the API services
+      <code>nflowUrl</code>, <code>nflowApiDocs</code> and <code>withCredentials</code> define nFlow REST API location, and if browser credentials (if any) are sent to the API services
     </td>
     <td>
       <code>nflowEndpoints</code> array defines nFlow REST API location, even if you have only one API, and credentials are sent to API services by default
