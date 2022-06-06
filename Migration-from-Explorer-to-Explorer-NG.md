@@ -30,7 +30,7 @@
       <code>radiator</code> property defines how often Explorer polls for updates from the API (e.g. workflow instance refresh, radiator), and how many polled objects are held in browser memory
     </td>
     <td>
-      <code>refreshSeconds</code> property defines how often Explorer polls for updates from the API (e.g workflow instance refresh), only the most recent polled object is held in browser memory so `radiator.maxHistorySize` is removed
+      <code>refreshSeconds</code> property defines how often Explorer polls for updates from the API (e.g workflow instance refresh), only the most recent polled object is held in browser memory so <code>radiator.maxHistorySize</code> is removed
     </td>
   </tr>
   <tr>
@@ -38,7 +38,7 @@
       <code>queryArchive</code> property defines if the workflow instances are queried also from archive tables
     </td>
     <td>
-      <code>queryArchive</code> is not supported, but will be implemented in future.
+      <code>queryArchive</code> property is not supported, but will be implemented in future.
     </td>
   </tr>
   <tr>
@@ -46,7 +46,7 @@
       <code>searchResultColumns</code> property defines which columns are rendered in workflow instance search result table, and you can add workflow instance state variables as columns
     </td>
     <td>
-      All columns in workflow instance search result table are, but most of them hidden by default. If user makes them visible, the setting is persisted in browser `localstorage`. If you define a (by default) hidden column in `searchResultColumns`, it will become visible by default. Additionally, you can add workflow instance state variables as columns.
+      All columns in workflow instance search result table are, but most of them hidden by default. If user makes them visible, the setting is persisted in browser <code>localstorage</code>. If you define a (by default) hidden column in <code>searchResultColumns</code>, it will become visible by default. Additionally, you can add workflow instance state variables as columns.
     </td>
   </tr>
   <tr>
@@ -54,7 +54,7 @@
       <code>hideFooter</code> property enables you to hide the footer
     </td>
     <td>
-      There is no footer in `nflow-explorer-ng`
+      There is no footer in <code>nflow-explorer-ng</code>
     </td>
   </tr>
 </table>
