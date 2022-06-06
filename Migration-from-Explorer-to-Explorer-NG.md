@@ -49,4 +49,12 @@
       All columns in workflow instance search result table are, but most of them hidden by default. If user makes them visible, the setting is persisted in browser `localstorage`. If you define a (by default) hidden column in `searchResultColumns`, it will become visible by default. Additionally, you can add workflow instance state variables as columns.
     </td>
   </tr>
+  <tr>
+    <td>
+      <code>hideFooter</code> property enables you to hide the footer
+    </td>
+    <td>
+      There is no footer in `nflow-explorer-ng`
+    </td>
+  </tr>
 </table>
