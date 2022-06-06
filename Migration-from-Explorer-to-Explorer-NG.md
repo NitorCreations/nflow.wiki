@@ -1,3 +1,5 @@
+nFlow version 8 will deprecate [nflow-explorer](https://github.com/NitorCreations/nflow/tree/master/nflow-explorer) in favor of [nflow-explorer-ng](https://github.com/NitorCreations/nflow/tree/master/nflow-explorer-ng). You can continue using the legacy Explorer until nFlow version 9 without any actions, but it's already recommended to migrate to the next generation Explorer now.
+
 ## Checklist
 
 1. [nflow-explorer-ng](https://github.com/NitorCreations/nflow/tree/master/nflow-explorer-ng) is deployed the same way as [nflow-explorer](https://github.com/NitorCreations/nflow/tree/master/nflow-explorer), so you need to change the dependency name from `nflow-explorer` to `nflow-explorer-ng` and use nFlow version 8.x.x or higher. Note that at least the first version(s) of `nflow-explorer-ng` work with nFlow 7.4.0 API, if you cannot migrate the backend to nFlow 8.x.x for some reason.
