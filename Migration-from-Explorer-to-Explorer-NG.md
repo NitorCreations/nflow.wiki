@@ -48,7 +48,7 @@ nFlow version 8 will deprecate [nflow-explorer](https://github.com/NitorCreation
       <code>searchResultColumns</code> property defines which columns are rendered in workflow instance search result table, and you can add workflow instance state variables as columns
     </td>
     <td>
-      All columns in workflow instance search result table are, but most of them hidden by default. If user makes them visible, the setting is persisted in browser <code>localstorage</code>. If you define a (by default) hidden column in <code>searchResultColumns</code>, it will become visible by default. Additionally, you can add workflow instance state variables as columns.
+      All columns in workflow instance search result table are rendered/available, but most of them hidden by default. If user makes them visible, the setting is persisted in browser <code>localstorage</code>. If you define a (by default) hidden column in <code>searchResultColumns</code>, it will become visible by default. As earlier, you can also add workflow instance state variables as columns.
     </td>
   </tr>
   <tr>
