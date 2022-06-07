@@ -1,21 +1,166 @@
 # Table of Contents
 
 * [Deployment guidelines](#deployment-guidelines)
-* [Configuration options (`config.js`)](#configuration-options)
+* [Configuration options (`config.js`) for `nflow-explorer-ng`](#configuration-options-explorer-ng)
+* [Configuration options (`config.js`) for `nflow-explorer`](#configuration-options-explorer)
 * [Environment specific configuration](#environment-specific-configuration)
 * [Setting return URL](#setting-return-url)
 
 # <a name="deployment-guidelines"></a>Deployment guidelines
 
-nFlow Explorer is a single page web application, so it can be deployed to any web server.
+nFlow Explorer is a single page web application, so it can be deployed to any web server. Starting from nFlow 8.x.x, there are two Explorer implementations:
+
+1. [`nflow-explorer-ng`](https://github.com/NitorCreations/nflow/blob/master/nflow-explorer-ng): new Explorer that will have the new features. Implemented using maintained Javascript-libraries such as ReactJS.
+2. [`nflow-explorer`](https://github.com/NitorCreations/nflow/blob/master/nflow-explorer): deprecated Explorer that will be removed in nFlow 9. Implemented using legacy Javascript-libraries such as AngularJS.
 
 Typically nFlow Explorer is embedded as a library (through Maven dependency) in the application that uses nFlow backend components (engine and REST API). See examples for unpacking the library inside the application using [Maven](https://github.com/NitorCreations/nflow/blob/master/nflow-examples/spring-boot/full-stack/maven/pom.xml) or [Gradle](https://github.com/NitorCreations/nflow/blob/master/nflow-examples/spring-boot/full-stack/gradle/build.gradle).
 
 Regardless of where the library is deployed, you need override some properties in `config.js`. At minimum, you need to configure the endpoint for your nFlow REST API. 
 
-In Spring Boot -application you can just copy & paste the default [`config.js`](https://github.com/NitorCreations/nflow/blob/master/nflow-explorer/src/config.js) to `src/main/resources/static/explorer/config.js` file under your application, and make your custom configuration there. This file will override the default `config.js` that is unpacked from the library dependency.
+In Spring Boot -application you can just copy & paste the default `config.js` ([nflow-explorer](https://github.com/NitorCreations/nflow/blob/master/nflow-explorer/src/config.js) | [nflow-explorer-ng](https://github.com/NitorCreations/nflow/blob/master/nflow-explorer-ng/public/config.js)) to `src/main/resources/static/explorer/config.js` file under your application, and make your custom configuration there. This file will override the default `config.js` that is unpacked from the library dependency.
 
-# <a name="configuration-options"></a>Configuration options (`config.js`)
+# <a name="configuration-options-explorer-ng"></a>Configuration options (`config.js`) for `nflow-explorer-ng`
+
+<table>
+  <tr>
+    <th>Property name</th>
+    <th>Description</th>
+    <th>Required</th>
+    <th>Example value</th>
+  </tr>
+  <tr>
+    <td>
+      <code>nflowEndpoints</code>-array
+    </td>
+    <td>
+      Defines nFlow REST API endpoints for the Explorer, see <a href="https://github.com/NitorCreations/nflow/blob/master/nflow-explorer-ng/public/config.js#L25"><code>config.js</code></a> for more details.
+    </td>
+    <td>
+      X
+    </td>
+    <td>
+<pre>[
+  {
+    id: 'localhost',
+    title: 'local nflow instance',
+    apiUrl: 'http://localhost:7500/nflow/api',
+    docUrl: 'http://localhost:7500/nflow/ui/doc/'
+  },
+  {
+    id: 'nbank',
+    title: 'nBank at nflow.io',
+    apiUrl: 'https://bank.nflow.io/nflow/api',
+    docUrl: 'https://bank.nflow.io/nflow/ui/doc/'
+  },
+]</pre>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>refreshSeconds</code>
+    </td>
+    <td>Controls how often data is polled from the selected nFlow REST API, when an automatically refreshing UI element is displayed (e.g. active executors list)
+    </td>
+    <td>
+     X
+    </td>
+    <td>
+<pre>60</pre>
+  </tr>
+  <tr>
+    <td>
+      <code>customInstanceContent</code>
+    </td>
+    <td>
+Generate custom content for workflow instance details page (between workflow instance properties table and state transition graph). Optional function that returns either a string or a Promise that resolves to a string. The string is added to the page DOM.
+    </td>
+    <td>
+    </td>
+    <td>
+To create links to external, which contain additional data about the workflow. Example:<pre>function(definition, workflow, parentWorkflow, childWorkflows) {
+  return '&lt;a href="https://cms.service.com/content/' + workflow.businessKey + '"&gt;Open CMS&lt;/a&gt;'
+}</pre>
+Fetch additional data from external systems and display it in the in nFlow Explorer UI. Example:
+<pre>function(definition, workflow, parentWorkflow, childWorkflows) {
+  return fetch('https://api.service.com/content/' + workflow.businessKey)
+    .then(result => {
+      return result.json()
+        .then(data => data.contentTitle)
+    })
+}</pre>
+  </tr>
+  <tr>
+    <td>
+      <code>customDefinitionContent</code>
+    </td>
+    <td>
+Generate custom content for workflow definition details page. Optional function that returns either a string or a Promise
+that resolves to a string. The string is added to the page DOM. See <code>customInstanceContent</code> for usage pattern examples, though note that the method signature differs.
+    </td>
+    <td>
+    </td>
+    <td>
+<pre>function(definition) {
+  return 'mycontent';
+};</pre>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>htmlTitle</code>
+    </td>
+    <td>
+Replaces HTML page title by given string. 
+    </td>
+    <td>
+    </td>
+    <td>
+<code>My Explorer title in browser</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>nflowLogoFile</code>
+    </td>
+    <td>
+Replaces nFlow logo in header by image in given location (URL or relative path)
+    </td>
+    <td>
+    </td>
+    <td>
+<code>/nflow/imagepath/mylogo.png</code>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <code>searchResultColumns</code>
+    </td>
+    <td>
+Customizes columns shown in workflow instance search, see <a href="https://github.com/NitorCreations/nflow/blob/master/nflow-explorer-ng/public/config.js#L25"><code>config.js</code></a> for more details.
+    </td>
+    <td>
+    </td>
+    <td>
+<pre>[
+  {
+    field: 'businessKey',
+    label: 'Business key'
+  },
+  {
+    field: 'stateVariables.cron',
+    label: 'CRON'
+  },
+  {
+    field: 'nextActivation',
+    label: 'Next activation',
+    type: 'timestamp'
+  }
+]</pre>
+    </td>
+  </tr>
+</table>
+
+# <a name="configuration-options-explorer"></a>Configuration options (`config.js`) for `nflow-explorer`
 
 <table>
   <tr>
