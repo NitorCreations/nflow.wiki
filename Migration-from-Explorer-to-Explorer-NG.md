@@ -6,6 +6,8 @@ nFlow version 8 will deprecate [nflow-explorer](https://github.com/NitorCreation
 
 2. Check that your nFlow Explorer `config.js` is compatible with the configuration options in nflow-explorer-ng [`config.js`](https://github.com/NitorCreations/nflow/blob/master/nflow-explorer-ng/public/config.js). The overall Explorer configuration options are documented [here](https://github.com/NitorCreations/nflow/wiki/Explorer-Configuration). Backwards incompatible changes are listed the in the  following table.
 
+3. Note that the Config object in `config.js` is now defined as `new function()` instead of `function()`: `var Config = new function() {`
+
 <table>
   <tr>
     <th>nflow-explorer</th>
