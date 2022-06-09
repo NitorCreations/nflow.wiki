@@ -21,14 +21,14 @@ logging.level.root=WARN
 <dependency>
   <groupId>io.nflow</groupId>
   <artifactId>nflow-engine</artifactId>
-  <version>7.4.0</version>
+  <version>8.0.0</version>
 </dependency>
 ```
 
 - Gradle: `build.gradle`
 
 ```
-compile("io.nflow:nflow-engine:7.4.0")
+compile("io.nflow:nflow-engine:8.0.0")
 ```
 
 4. Import nFlow engine configuration in Spring Boot application class:
@@ -95,14 +95,14 @@ logging.level.root=WARN
 <dependency>
   <groupId>io.nflow</groupId>
   <artifactId>nflow-rest-api-spring-web</artifactId>
-  <version>7.4.0</version>
+  <version>8.0.0</version>
 </dependency>
 ```
 
 - Gradle: `build.gradle`
 
 ```
-compile("io.nflow:nflow-rest-api-spring-web:7.4.0")
+compile("io.nflow:nflow-rest-api-spring-web:8.0.0")
 ```
 
 4. Import nFlow engine configuration in Spring Boot application class
@@ -132,7 +132,7 @@ configurations {
 }
 
 // add to dependencies
-nflowExplorer group: 'io.nflow', name: 'nflow-explorer', version: '7.4.0', ext: 'tar.gz'
+nflowExplorer group: 'io.nflow', name: 'nflow-explorer', version: '8.0.0', ext: 'tar.gz'
 
 task resolveNflowExplorer(type: Copy) {
   destinationDir = file("$buildDir/resources/main/static/explorer")
@@ -166,7 +166,7 @@ processResources.dependsOn resolveNflowExplorer
               <artifactItem>
                 <groupId>io.nflow</groupId>
                 <artifactId>nflow-explorer</artifactId>
-                <version>7.4.0</version>
+                <version>8.0.0</version>
                 <type>tar.gz</type>
                 <overWrite>true</overWrite>
                 <outputDirectory>${project.build.outputDirectory}/static/explorer</outputDirectory>
