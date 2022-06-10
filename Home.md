@@ -11,7 +11,6 @@
 
 ## More Advanced Stuff
 
-* [nFlow REST API](http://nitorcreations.github.io/nflow/rest-apidocs/current/)
 * [nFlow database schema](https://github.com/NitorCreations/nflow/wiki/Database-Schema)
 * [Workflow Hierarchies](https://github.com/NitorCreations/nflow/wiki/Workflow-Hierarchies)
 * [Workflow Instance clean-up](https://github.com/NitorCreations/nflow/wiki/Workflow-Instance-clean-up)
