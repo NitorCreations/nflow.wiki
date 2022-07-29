@@ -103,13 +103,15 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 
 # <a name="database"></a>Database
 
-nFlow supports the following databases:
-* PostgreSQL (version 9.3.4 tested)
-* MySQL (version 5.7.10 tested)
-* MariaDB (MariaDB version 10.0 tested. If using Galera, make sure to set `nflow.db.disable_batch_updates=true` and specify in the Galera configuration `wsrep_sync_wait=7`, because the [default value 0](https://galeracluster.com/library/documentation/mysql-wsrep-options.html#wsrep-sync-wait) causes stale reads)
-* H2 (version 1.4.178 tested)
-* Microsoft SQL Server 2017 (tested with the latest CU of the latest GA release, see https://hub.docker.com/r/microsoft/mssql-server-linux/)
-* Oracle (version 11g experimental)
+nFlow is supports multiple databases. nFlow is tested to work against the both oldest and the newest supported database versions. The following have been tested to work:
+* PostgreSQL (versions 10 and 14 tested)
+* MySQL (versions 5.7 and 8.0 tested)
+* MariaDB (versions 10.3 and 10.8 tested)
+  * Galera is not tested, but works if you set `nflow.db.disable_batch_updates=true` and specify in the Galera configuration `wsrep_sync_wait=7`, because the [default value 0](https://galeracluster.com/library/documentation/mysql-wsrep-options.html#wsrep-sync-wait) causes stale reads)
+* H2 (version 2.1 tested)
+* Microsoft SQL Server (versions 2017 and 2022 tested)
+* Oracle (versions 18 and 21 tested)
+* DB2 (version 11.5.0 and 11.5.7 tested)
 
 You can either create a dedicated database for nFlow or reuse an existing ```DataSource```, when you embed nFlow in you application as a library. Then you also need to decide how nFlow database structures are created. See below for instructions.
 
@@ -119,7 +121,7 @@ You can either create a dedicated database for nFlow or reuse an existing ```Dat
 
 First you need to create a database for nFlow, unless you're using memory-based H2 which is suitable for development and testing.
 
-**MySQL 5.6 or newer, MariaDB 5.5 or newer**
+**MySQL, MariaDB**
 
 Execute the following commands:
 ```
@@ -129,11 +131,11 @@ sudo mysql -e "grant create,drop,delete,insert,update,index,select on nflow.* TO
 sudo mysql -e "flush privileges;"
 ```
 
-**PostgreSQL 9.x or newer**
+**PostgreSQL**
 
 Add following line before other host lines in _/var/lib/pgsql/data/pg_hba.conf_:
 ```
-host	nflow	nflow	samenet	md5
+host	nflow	nflow	samenet	scram-sha-256
 ```
 
 Execute the following commands:
@@ -156,7 +158,7 @@ After creating nFlow database, override the default nFlow database properties wh
 | nflow.db.mariadb | Enables MariaDB database support |
 | nflow.db.sqlserver | Enables Microsoft SQL Server database support |
 | nflow.db.db2 | Enables DB2 database support |
-| nflow.db.oracle | Enables Oracle database support (experimental) |
+| nflow.db.oracle | Enables Oracle database support |
 
 ## <a name="database-reuse"></a>Reuse an Existing ```DataSource```
 
