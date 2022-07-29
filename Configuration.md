@@ -103,23 +103,27 @@ Properties whose name ends to _.ms_ define milliseconds. The default value is in
 
 # <a name="database"></a>Database
 
-nFlow is supports multiple databases. nFlow is tested to work against the both oldest and the newest supported database versions. The following have been tested to work:
-* PostgreSQL (versions 10 and 14 tested)
-* MySQL (versions 5.7 and 8.0 tested)
-* MariaDB (versions 10.3 and 10.8 tested)
-  * Galera is not tested, but works if you set `nflow.db.disable_batch_updates=true` and specify in the Galera configuration `wsrep_sync_wait=7`, because the [default value 0](https://galeracluster.com/library/documentation/mysql-wsrep-options.html#wsrep-sync-wait) causes stale reads)
-* H2 (version 2.1 tested)
-* Microsoft SQL Server (versions 2017 and 2022 tested)
-* Oracle (versions 18 and 21 tested)
-* DB2 (version 11.5.0 and 11.5.7 tested)
+nFlow can be used with any database listed below. The following versions have been tested to work:
 
-You can either create a dedicated database for nFlow or reuse an existing ```DataSource```, when you embed nFlow in you application as a library. Then you also need to decide how nFlow database structures are created. See below for instructions.
+| Database | Tested versions |
+| -------- | --------------- |
+| PostgreSQL | 10 and 14 |
+| MySQL | 5.7 and 8.0 |
+| MariaDB | 10.3 and 10.8 |
+| H2 | 2.1 |
+| Microsoft SQL Server | 2017 and 2022 |
+| Oracle | 18 and 21 |
+| DB2 | 11.5.0 and 11.5.7 |
 
-## <a name="database-dedicated"></a>Dedicated Database
+Note! Galera is not tested, but works if you set `nflow.db.disable_batch_updates=true` and specify in the Galera configuration `wsrep_sync_wait=7`, because the [default value 0](https://galeracluster.com/library/documentation/mysql-wsrep-options.html#wsrep-sync-wait) causes stale reads)
+
+You can either create a dedicated database for nFlow or reuse your existing ```DataSource``` when you embed nFlow into your application as a library. You also need to decide how nFlow database structures are created, see below for instructions.
+
+## <a name="database-dedicated"></a>Dedicated database
 
 ### <a name="database-dedicated-create-nflow-database"></a>Create nFlow Database
 
-First you need to create a database for nFlow, unless you're using memory-based H2 which is suitable for development and testing.
+First you need to create a database for nFlow, unless you are using a memory-based H2, which is suitable for development and testing.
 
 **MySQL, MariaDB**
 
