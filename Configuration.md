@@ -107,9 +107,9 @@ nFlow can be used with any database listed below. The following versions have be
 
 | Database | Tested versions |
 | -------- | --------------- |
-| PostgreSQL | 10 and 14 |
+| PostgreSQL | 11 and 15 |
 | MySQL | 5.7 and 8.0 |
-| MariaDB | 10.3 and 10.8 |
+| MariaDB | 10.3 and 10.10 |
 | H2 | 2.1 |
 | Microsoft SQL Server | 2017 and 2022 |
 | Oracle | 18 and 21 |
