@@ -13,6 +13,27 @@ No bean named 'nflowDatabaseInitializer' is defined
 
 This may be caused by missing Spring profile that selects database engine. You should use one of these spring profiles `nflow.db.mysql`, `nflow.db.postgresql`, `nflow.db.oracle` or `nflow.db.h2`. E.g use this system property: ` -Dspring.profiles.active=nflow.db.mysql`.
 
+## Spring throws "Parameter 0 of method jacksonCodecCustomizer in org.springframework.boot.autoconfigure.http.codec.CodecsAutoConfiguration$JacksonCodecConfiguration required a single bean, but 2 were found"
+
+```
+Parameter 0 of method jacksonCodecCustomizer in org.springframework.boot.autoconfigure.http.codec.CodecsAutoConfiguration$JacksonCodecConfiguration required a single bean, but 2 were found:
+	- nflowObjectMapper: defined by method 'nflowObjectMapper' in class path resource [io/nflow/engine/config/EngineConfiguration.class]
+	- nflowRestObjectMapper: defined by method 'nflowRestObjectMapper' in class path resource [io/nflow/rest/config/RestConfiguration.class]
+```
+
+To make it possible to customize `ObjectMapper` you might need to define your own bean for example:
+```
+@Bean
+@Primary
+@NFlow
+public ObjectMapper nflowObjectMapper() {
+  ObjectMapper mapper = new ObjectMapper();
+  mapper.setSerializationInclusion(NON_EMPTY);
+  mapper.registerModule(new JodaModule());
+  return mapper;
+}
+```
+
 ## How to include nflow-engine in my application without starting workflow processing?
 
 Set `nflow.autostart=false`, e.g use system property `-Dnflow.autostart=false` when starting your application.
