@@ -65,7 +65,13 @@ A workflow can be composed of human tasks (e.g. accept application), technical t
 
 ### <a name="implementation-class-and-states-declarations"></a>Implementation Class and States Declarations
 
-`CreditApplicationWorkflow` begins by extending [`WorkflowDefinition`](https://github.com/NitorCreations/nflow/blob/master/nflow-engine/src/main/java/io/nflow/engine/workflow/WorkflowDefinition.java), which extends [`AbstractWorkflowDefinition`](https://github.com/NitorCreations/nflow/blob/master/nflow-engine/src/main/java/io/nflow/engine/workflow/AbstractWorkflowDefinition.java), which is the base class of all workflow definitions in nFlow. The state space of the workflow is enumerated after the class declaration. In this example, the states are also given a type and documentation. The following state types are supported (`WorkflowStateType`-enumeration):
+`CreditApplicationWorkflow` begins by extending [`WorkflowDefinition`](https://github.com/NitorCreations/nflow/blob/master/nflow-engine/src/main/java/io/nflow/engine/workflow/WorkflowDefinition.java), which extends [`AbstractWorkflowDefinition`](https://github.com/NitorCreations/nflow/blob/master/nflow-engine/src/main/java/io/nflow/engine/workflow/AbstractWorkflowDefinition.java), which is the base class of all workflow definitions in nFlow. The state space of the workflow is configured with several ways:
+ * Defining public static fields implementing `WorkflowState`. For example one could use `io.nflow.engine.workflow.curated.State` or create own implementation
+ * Giving `initialState` or `errorState` to `WorkflowDefinition` constructor
+ * Use states in `permit` methods will register them also
+ * Pass the states to `WorkflowDefinition` constructor via `states` parameter
+ * Register the states via `registerState` method
+In this example, the states are also given a type and documentation. The following state types are supported (`WorkflowStateType`-enumeration):
  * **start:** Initial state of a workflow that is executed and retried automatically by nFlow. The workflow processing continues to the next state based on business logic implemented in the state method.
  * **normal:** A state of a workflow that is executed and retried automatically by nFlow. The workflow processing continues to the next state based on business logic implemented in the state method.
  * **wait:** A state for waiting something outside this instance to happen, including (but not limited to) child workflow instances to go to end state.
@@ -75,15 +81,23 @@ A workflow can be composed of human tasks (e.g. accept application), technical t
 The state types are also used for visualizing the state diagram of a workflow.
 
 ```java
-public class CreditApplicationWorkflow extends WorkflowDefinition<State> {
+public class CreditApplicationWorkflow extends WorkflowDefinition {
 ...
-  public static enum State implements WorkflowState {
-    createCreditApplication(start, "Credit application is persisted to database"),
-    acceptCreditApplication(manual, "Manual credit decision is made"),
-    grantLoan(normal, "Loan is created to loan system"),
-    finishCreditApplication(normal, "Credit application status is set"),
-    done(end, "Credit application process finished"),
-    error(manual, "Manual processing of failed applications");
+  private static final WorkflowState CREATE_CREDIT_APPLICATION = new State("createCreditApplication", start,
+      "Create new credit application");
+  private static final WorkflowState START_CREDIT_DECISION_WORKFLOW = new State("startCreditDecisionWorkflow",
+      "Start credit decision workflow");
+  private static final WorkflowState WAIT_CREDIT_DECISION_WORKFLOW = new State("waitCreditDecisionWorkflow",
+      "Poll for result of credit decision process");
+  private static final WorkflowState CREATE_LOAN = new State("createLoan", "Create the loan based on application");
+  private static final WorkflowState TRANSFER_MONEY = new State("transferMoney", "Transfer money to deposit account");
+  private static final WorkflowState TRANSFER_MONEY_FAILED = new State("transferMoneyFailed",
+      "Transfering money failed, reverse creating loan");
+  private static final WorkflowState UPDATE_CREDIT_APPLICATION = new State("updateCreditApplication",
+      "Update the credit application state");
+  private static final WorkflowState MANUAL_PROCESSING = new State("manualProcessing", manual,
+      "Process must be handled manually because of an unexpected situation");
+  private static final WorkflowState DONE = new State("done", end, "Credit application has been completed.");
 ...
 ```
 ### <a name="settings-and-state-transitions"></a>Settings and State Transitions
