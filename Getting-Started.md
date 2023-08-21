@@ -84,21 +84,17 @@ The state types are also used for visualizing the state diagram of a workflow.
 ```java
 public class CreditApplicationWorkflow extends WorkflowDefinition {
 ...
-  private static final WorkflowState CREATE_CREDIT_APPLICATION = new State("createCreditApplication", start,
-      "Create new credit application");
-  private static final WorkflowState START_CREDIT_DECISION_WORKFLOW = new State("startCreditDecisionWorkflow",
-      "Start credit decision workflow");
-  private static final WorkflowState WAIT_CREDIT_DECISION_WORKFLOW = new State("waitCreditDecisionWorkflow",
-      "Poll for result of credit decision process");
-  private static final WorkflowState CREATE_LOAN = new State("createLoan", "Create the loan based on application");
-  private static final WorkflowState TRANSFER_MONEY = new State("transferMoney", "Transfer money to deposit account");
-  private static final WorkflowState TRANSFER_MONEY_FAILED = new State("transferMoneyFailed",
-      "Transfering money failed, reverse creating loan");
-  private static final WorkflowState UPDATE_CREDIT_APPLICATION = new State("updateCreditApplication",
-      "Update the credit application state");
-  private static final WorkflowState MANUAL_PROCESSING = new State("manualProcessing", manual,
-      "Process must be handled manually because of an unexpected situation");
-  private static final WorkflowState DONE = new State("done", end, "Credit application has been completed.");
+  private static final WorkflowState CREATE_CREDIT_APPLICATION = new State("createCreditApplication", WorkflowStateType.start,
+      "Credit application is persisted to database");
+  public static final WorkflowState PREVIEW_CREDIT_APPLICATION = new State("previewCreditApplication", start,
+      "Check if credit application would be accepted (ie. simulate)");
+  private static final WorkflowState ACCEPT_CREDIT_APPLICATION = new State("acceptCreditApplication", manual,
+      "Manual credit decision is made");
+  private static final WorkflowState GRANT_LOAN = new State("grantLoan", "Loan is created to loan system");
+  private static final WorkflowState FINISH_CREDIT_APPLICATION = new State("finishCreditApplication",
+      "Credit application status is set");
+  private static final WorkflowState DONE = new State("done", end, "Credit application process finished");
+  private static final WorkflowState ERROR = new State("error", manual, "Manual processing of failed applications");
 ...
 ```
 ### <a name="settings-and-state-transitions"></a>Settings and State Transitions
@@ -114,11 +110,10 @@ Optionally you can also override default timing related settings through custom 
 public CreditApplicationWorkflow() {
   super("creditApplicationProcess", createCreditApplication, error, 
       new CreditApplicationWorkflowSettings());
-  permit(createCreditApplication, acceptCreditApplication);
-  permit(acceptCreditApplication, grantLoan);
-  permit(acceptCreditApplication, finishCreditApplication);
-  permit(grantLoan, finishCreditApplication);
-  permit(finishCreditApplication, done);
+  permit(CREATE_CREDIT_APPLICATION, ACCEPT_CREDIT_APPLICATION);
+  permit(ACCEPT_CREDIT_APPLICATION, GRANT_LOAN);
+  permit(ACCEPT_CREDIT_APPLICATION, FINISH_CREDIT_APPLICATION);
+  permit(FINISH_CREDIT_APPLICATION, DONE);
 }
 ```
 
