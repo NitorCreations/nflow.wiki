@@ -128,7 +128,7 @@ public NextAction createCreditApplication(StateExecution execution,
         @StateVar(instantiateNull=true, value=VAR_KEY) WorkflowInfo info) {
   ...
   info.applicationId = "abc";
-  return NextAction.moveToState(acceptCreditApplication, "Credit application created");
+  return NextAction.moveToState(ACCEPT_CREDIT_APPLICATION, "Credit application created");
 }
 
 public void acceptCreditApplication(StateExecution execution, 
