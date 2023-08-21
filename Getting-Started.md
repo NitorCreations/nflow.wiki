@@ -65,7 +65,7 @@ A workflow can be composed of human tasks (e.g. accept application), technical t
 
 ### <a name="implementation-class-and-states-declarations"></a>Implementation Class and States Declarations
 
-`CreditApplicationWorkflow` begins by extending [`WorkflowDefinition`](https://github.com/NitorCreations/nflow/blob/master/nflow-engine/src/main/java/io/nflow/engine/workflow/WorkflowDefinition.java), which extends [`AbstractWorkflowDefinition`](https://github.com/NitorCreations/nflow/blob/master/nflow-engine/src/main/java/io/nflow/engine/workflow/AbstractWorkflowDefinition.java), which is the base class of all workflow definitions in nFlow. The state space of the workflow is configured with several ways:
+`CreditApplicationWorkflow` begins by extending [`WorkflowDefinition`](https://github.com/NitorCreations/nflow/blob/master/nflow-engine/src/main/java/io/nflow/engine/workflow/WorkflowDefinition.java), which is the base class of all workflow definitions in nFlow. The state space of the workflow is configured with several ways:
  * Defining public static fields implementing `WorkflowState`. For example one could use `io.nflow.engine.workflow.curated.State` or create own implementation
  * Giving `initialState` or `errorState` to `WorkflowDefinition` constructor
  * Use states in `permit` methods will register them also
