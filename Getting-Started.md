@@ -71,6 +71,7 @@ A workflow can be composed of human tasks (e.g. accept application), technical t
  * Use states in `permit` methods will register them also
  * Pass the states to `WorkflowDefinition` constructor via `states` parameter
  * Register the states via `registerState` method
+
 In this example, the states are also given a type and documentation. The following state types are supported (`WorkflowStateType`-enumeration):
  * **start:** Initial state of a workflow that is executed and retried automatically by nFlow. The workflow processing continues to the next state based on business logic implemented in the state method.
  * **normal:** A state of a workflow that is executed and retried automatically by nFlow. The workflow processing continues to the next state based on business logic implemented in the state method.
