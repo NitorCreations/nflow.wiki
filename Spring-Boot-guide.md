@@ -124,7 +124,7 @@ public class DemoApplication {
 
 ```
 plugins {
-  id 'de.undercouch.download' version '4.1.1'
+  id 'de.undercouch.download' version '5.4.0'
 }
 
 configurations {
