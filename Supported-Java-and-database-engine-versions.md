@@ -18,28 +18,28 @@
 ### Covered by CI
 
 * PostgreSQL
-  * 15 (tested with Java 17)
-  * 11 (tested with Java 11)
+  * 15 (tested with Java 20)
+  * 11 (tested with Java 17)
   * Other versions >= 11 should work too
 * MariaDB
-  * 10.10 (tested with Java 17)
-  * 10.3 (tested with Java 11)
+  * 10.10 (tested with Java 20)
+  * 10.3 (tested with Java 17)
   * Other versions >= 10.3 should work too
 * MySQL
-  * 8.0 (tested with Java 17)
-  * 5.7 (tested with Java 11)
+  * 8.0 (tested with Java 20)
+  * 5.7 (tested with Java 17)
   * Other versions >= 5.7 should work too
 * Microsoft SQL Server
-  * 2022-latest (tested with Java 17)
-  * 2017-latest (tested with Java 11)
+  * 2022-latest (tested with Java 20)
+  * 2017-latest (tested with Java 17)
 * DB2 (luw)
-  * 11.5.8 (tested with Java 17)
-  * 11.5.0 (tested with Java 11)
+  * 11.5.8 (tested with Java 20)
+  * 11.5.0 (tested with Java 17)
 * Oracle
-  * 21.3 (tested with Java 17)
-  * 18.4 (tested with Java 11)
+  * 21.3 (tested with Java 20)
+  * 18.4 (tested with Java 17)
 * H2
-  * 2.1 or newer (tested with Java 17 and 11)
+  * 2.1 or newer (tested with Java 20 and 17)
   * For integration testing only
 
 ### Not covered by CI (best effort support)
