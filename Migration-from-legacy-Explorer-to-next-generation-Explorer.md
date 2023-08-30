@@ -60,7 +60,7 @@ In nFlow version 9, legacy Explorer was removed, and `nflow-explorer-ng` was ren
       <code>hideFooter</code> property enables you to hide the footer
     </td>
     <td>
-      There is no footer in <code>nflow-explorer-ng</code>
+      There is no footer anymore
     </td>
   </tr>
 </table>
