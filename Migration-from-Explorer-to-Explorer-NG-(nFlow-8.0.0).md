@@ -1,17 +1,19 @@
-nFlow version 8 will deprecate [nflow-explorer](https://github.com/NitorCreations/nflow/tree/master/nflow-explorer) in favor of [nflow-explorer-ng](https://github.com/NitorCreations/nflow/tree/master/nflow-explorer-ng). You can continue using the legacy Explorer until nFlow version 9 without any actions, but it's already recommended to migrate to the next generation Explorer now.
+nFlow version 8 deprecated [nflow-explorer](https://github.com/NitorCreations/nflow/tree/master/nflow-explorer) in favor of [nflow-explorer-ng](https://github.com/NitorCreations/nflow/tree/master/nflow-explorer-ng). If you use nFlow 8, you can continue using the legacy Explorer without any actions, but it's already recommended to migrate to the next generation Explorer now.
+
+In nFlow version 9, legacy Explorer was removed, and `nflow-explorer-ng` was renamed to `nflow-explorer`. When you start using nFlow version 9, you must migrate to the next generation Explorer.
 
 ## Checklist
 
-1. [nflow-explorer-ng](https://github.com/NitorCreations/nflow/tree/master/nflow-explorer-ng) is deployed the same way as [nflow-explorer](https://github.com/NitorCreations/nflow/tree/master/nflow-explorer), so you need to change the dependency name from `nflow-explorer` to `nflow-explorer-ng` and use nFlow version 8.x.x or higher. Note that at least the first version(s) of `nflow-explorer-ng` work with nFlow 7.4.0 API, if you cannot migrate the backend to nFlow 8.x.x for some reason.
+1. nFlow version 8 only: [nflow-explorer-ng](https://github.com/NitorCreations/nflow/tree/master/nflow-explorer-ng) is deployed the same way as [nflow-explorer](https://github.com/NitorCreations/nflow/tree/master/nflow-explorer), so you need to change the dependency name from `nflow-explorer` to `nflow-explorer-ng` and use nFlow version 8. Note that `nflow-explorer-ng` works also with nFlow 7.4.0 API, if you cannot migrate the backend to nFlow 8 for some reason.
 
-2. Check that your nFlow Explorer `config.js` is compatible with the configuration options in nflow-explorer-ng [`config.js`](https://github.com/NitorCreations/nflow/blob/master/nflow-explorer-ng/public/config.js). The overall Explorer configuration options are documented [here](https://github.com/NitorCreations/nflow/wiki/Explorer-Configuration). Backwards incompatible changes are listed the in the  following table.
+2. Check that your nFlow Explorer `config.js` is compatible with the configuration options of the next generation Explorer [`config.js`](https://github.com/NitorCreations/nflow/blob/master/nflow-explorer/public/config.js). The overall Explorer configuration options are documented [here](https://github.com/NitorCreations/nflow/wiki/Explorer-Configuration). Backwards incompatible changes are listed the in the following table.
 
 3. Note that the Config object in `config.js` is now defined as `new function()` instead of `function()`: `var Config = new function() {`
 
 <table>
   <tr>
-    <th>nflow-explorer</th>
-    <th>nflow-explorer-ng</th>
+    <th>Legacy Explorer</th>
+    <th>Next generation Explorer</th>
   </tr>
   <tr>
     <td>
