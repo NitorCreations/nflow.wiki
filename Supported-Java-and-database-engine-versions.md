@@ -1,5 +1,8 @@
 ## Supported Java versions
 
+* nFlow \>= 9.0.0
+  * Java 20
+  * Java 17
 * nFlow \>= 8.0.0
   * Java 17
   * Java 11
