@@ -183,15 +183,17 @@ processResources.dependsOn resolveNflowExplorer
 7. In addition to static resources, nFlow Explorer needs to know the address and configuration of the nFlow REST API. Add nFlow Explorer configuration by creating a file `src/main/resources/static/explorer/config.js`. For more configuration options see default [`config.js`](https://github.com/NitorCreations/nflow/blob/master/nflow-explorer/src/config.js).
 
 ```
-var Config = function () {
-  this.nflowUrl = 'http://localhost:8080/nflow/api';
-  this.nflowApiDocs = 'http://localhost:8080/nflow/ui/doc/';
-  this.radiator = {
-    // poll period in seconds
-    pollPeriod: 15,
-    // max number of items to keep in memory
-    maxHistorySize: 10000
-  };
+var Config = new function() {
+  this.refreshSeconds = 60;
+
+  this.nflowEndpoints = [
+    {
+      id: 'localhost',
+      title: 'local nflow instance',
+      apiUrl: '/nflow/api',
+      docUrl: '/nflow/ui/doc/'
+    },
+  ];
 };
 
 ```
