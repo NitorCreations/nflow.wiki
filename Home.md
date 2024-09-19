@@ -16,6 +16,7 @@
 * [Workflow Instance clean-up](https://github.com/NitorCreations/nflow/wiki/Workflow-Instance-clean-up)
 * [Best Practises](https://github.com/NitorCreations/nflow/wiki/Best-Practises)
 * [Workflow dispatcher](https://github.com/NitorCreations/nflow/wiki/Workflow-dispatcher)
+* [Workflow Locking and Recovery](https://github.com/NitorCreations/nflow/wiki/Workflow-Locking-and-Recovery)
 * [Workflow signals](https://github.com/NitorCreations/nflow/wiki/Workflow-signals)
 * [Workflow definition settings](https://github.com/NitorCreations/nflow/wiki/Workflow-definition-settings)
 * [Non-retryable states and exceptions](https://github.com/NitorCreations/nflow/wiki/Non-retryable-states-and-exceptions)
