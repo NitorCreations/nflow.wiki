@@ -226,6 +226,12 @@ java -jar target/demo-0.0.1-SNAPSHOT.jar
 java -jar build/libs/demo-0.0.1-SNAPSHOT.jar
 ```
 
+Open the below to view nflow explorer
+
+```
+http://localhost:8080/explorer/index.html
+```
+
 # Create an example workflow
 
 1. Copy & paste the following workflow definition to a new class file `ExampleWorkflow`:
