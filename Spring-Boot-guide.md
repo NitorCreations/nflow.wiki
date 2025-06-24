@@ -74,6 +74,12 @@ java -jar target/demo-0.0.1-SNAPSHOT.jar
 java -jar build/libs/demo-0.0.1-SNAPSHOT.jar
 ```
 
+Open the below to view nflow explorer
+
+```
+http://localhost:8080/explorer/index.html
+```
+
 # Full stack example
 
 The full stack includes the nFlow engine, REST API and Explorer user interface for Spring Boot. The database is in-memory H2. The full working example can be found from [nFlow Github repository](https://github.com/NitorCreations/nflow/tree/master/nflow-examples/spring-boot/full-stack).
