@@ -107,13 +107,13 @@ nFlow can be used with any database listed below. The following versions have be
 
 | Database | Tested versions |
 | -------- | --------------- |
-| PostgreSQL | 11 and 15 |
-| MySQL | 5.7 and 8.0 |
-| MariaDB | 10.3 and 10.10 |
-| H2 | 2.1 |
-| Microsoft SQL Server | 2017 and 2022 |
-| Oracle | 18 and 21 |
-| DB2 | 11.5.0 and 11.5.7 |
+| PostgreSQL | 15 and 18 |
+| MySQL | 8.4 and 26.10 |
+| MariaDB | 10.6 and 12.3 |
+| H2 | 2.5 |
+| Microsoft SQL Server | 2019 and 2025 |
+| Oracle | 18 and 23 |
+| DB2 | 11.5.5 and 12.1.5 |
 
 Note! Galera is not tested, but works if you set `nflow.db.disable_batch_updates=true` and specify in the Galera configuration `wsrep_sync_wait=7`, because the [default value 0](https://galeracluster.com/library/documentation/mysql-wsrep-options.html#wsrep-sync-wait) causes stale reads)
 
